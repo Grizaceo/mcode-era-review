@@ -1,0 +1,148 @@
+{
+  "claims": [
+    {
+      "claim": "Work sessions opened with MiniMax Code between 2026-09-27 and 2026-11-29",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "55",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Subagent sessions spawned by those work sessions",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "26",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Messages exchanged in work sessions",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "7449",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Prompts typed by the maintainer in those sessions",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "180",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Tool calls executed by the agent",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "7600",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Tool calls that ended in an error state",
+      "command": "python3 docs/scripts/mcode_era.py errors --db $MCODE_STORE",
+      "value": "268",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Distinct files written or edited by the agent",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "491",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Calendar days with at least one session",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "28",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Accumulated session hours, an upper bound that includes parallelism and idle time",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "352.5",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Sessions that recorded an insufficient-balance error",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "18",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Sessions whose terminal state was the insufficient-balance error",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "15",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Distinct agent skills loaded during the window",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "8",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "SKILL.md files written by the agent during the window",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "0",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Background runs recorded by the runtime",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "776",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Background runs that finished successfully",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "721",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Busiest week of the window",
+      "command": "python3 docs/scripts/mcode_era.py report --db $MCODE_STORE --out docs/data",
+      "value": "2026-W44",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Tool calls executed in the busiest week",
+      "command": "python3 docs/scripts/mcode_era.py report --db $MCODE_STORE --out docs/data",
+      "value": "1336",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Sessions on minimax/MiniMax-M3.1-Flash",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "38",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Sessions on minimax/MiniMax-M3.1-Flash-Preview",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "16",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Shell commands run through the bash tool",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "3966",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Targeted edits applied through the edit tool",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "1275",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Files created through the write tool",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "337",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Web lookups performed with web_search and web_fetch",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "141",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Decisions the agent escalated to the maintainer with ask_user",
+      "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
+      "value": "25",
+      "date": "2026-11-29"
+    }
+  ]
+}

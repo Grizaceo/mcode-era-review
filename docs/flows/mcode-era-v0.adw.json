@@ -1,0 +1,242 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "id": "mcode-era-v0",
+    "name": "Cómo una sesión de MiniMax Code se convierte en código entregado",
+    "version": "0.1.0",
+    "description": "Tarjeta que describe el flujo real observado en 55 sesiones de trabajo de MiniMax Code entre 2026-09-27 y 2026-11-29: el prompt abre una sesión, el modelo lee el repo y las convenciones, trabaja con las herramientas de archivo y shell, reparte parte del trabajo a subagentes y skills, verifica, y entrega. El flujo documenta también el corte real del periodo: el saldo de la cuenta termina la sesión y hay que reabrirla.",
+    "author": "MiniMax Code (mcode) para Cristóbal",
+    "specLanguage": "es"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "trigger",
+      "label": "Describes the work in a session",
+      "note": "",
+      "position": { "x": 0, "y": 0 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "source": "manual",
+        "detail": "Un prompt en el chat de MiniMax Code. En el periodo, 180 prompts en 55 sesiones; la mayoria son encargos largos con rama, base de commit y lista de archivos permitidos."
+      }
+    },
+    {
+      "id": "n2",
+      "type": "agent",
+      "label": "Runtime opens a work session",
+      "note": "",
+      "position": { "x": 0, "y": 140 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "agentRole": "build",
+        "modelTier": "workhorse",
+        "session": "resume",
+        "prompt": "Arranca la sesion con el workspace del proyecto, el modelo efectivo y la politica de memoria del runtime.",
+        "tools": ["bash", "read"],
+        "contextIn": "El prompt, el workspace y las convenciones del repo (AGENTS.md, guias, roadmap).",
+        "contextOut": "Una sesion con id, modelo, ventana de contexto y estado terminal.",
+        "routes": []
+      }
+    },
+    {
+      "id": "n3",
+      "type": "code",
+      "label": "Reads the repo, the plan and the conventions",
+      "note": "",
+      "position": { "x": 0, "y": 280 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "codeKind": "read",
+        "command": "read · grep · glob",
+        "passCriteria": "El agente conoce el estado real del repo antes de escribir: en el periodo se leyeron 1.006 archivos y se buscaron 229 veces.",
+        "routes": []
+      }
+    },
+    {
+      "id": "n4",
+      "type": "code",
+      "label": "Works the repo",
+      "note": "",
+      "position": { "x": 0, "y": 420 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "codeKind": "build",
+        "command": "bash · edit · write",
+        "passCriteria": "3.966 comandos de shell, 1.275 ediciones y 337 archivos nuevos sobre 491 rutas distintas.",
+        "routes": []
+      }
+    },
+    {
+      "id": "n5",
+      "type": "agent",
+      "label": "Delegates to subagents",
+      "note": "",
+      "position": { "x": 0, "y": 560 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "agentRole": "explore",
+        "modelTier": "workhorse",
+        "session": "resume",
+        "prompt": "Delega la busqueda amplia y las revisiones acotadas a subagentes en paralelo.",
+        "tools": ["task", "task_output"],
+        "contextIn": "La pregunta acotada del agente padre.",
+        "contextOut": "Un subagente con su propia sesion, 26 en total: 13 worker, 12 explore y 2 verifier.",
+        "routes": []
+      }
+    },
+    {
+      "id": "n6",
+      "type": "artifact",
+      "label": "Loads the skills that match the job",
+      "note": "",
+      "position": { "x": 0, "y": 700 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "artifactKind": "skill",
+        "format": "SKILL.md con nombre y version",
+        "detail": "8 skills distintas cargadas en el periodo: vitrina, mcode-tools-master, cua-driver, hermes-game-dev, omarchy, x-link-reader, browser-use y video-creater."
+      }
+    },
+    {
+      "id": "n7",
+      "type": "code",
+      "label": "Checks",
+      "note": "",
+      "position": { "x": 0, "y": 840 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "codeKind": "test",
+        "command": "tests, vitrina check, smoke scripts",
+        "passCriteria": "El encargo dice que debe quedar en verde; si no, el agente vuelve a trabajar en el nodo anterior.",
+        "routes": []
+      }
+    },
+    {
+      "id": "n8",
+      "type": "artifact",
+      "label": "Deliverable",
+      "note": "",
+      "position": { "x": 0, "y": 980 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "artifactKind": "output",
+        "format": "commit, informe, auditoria o artefacto",
+        "detail": "En el periodo: auditorias de repos, features de juegos, informes de ingenieria inversa, una publicacion en itch.io y el propio informe de esta era."
+      }
+    },
+    {
+      "id": "n9",
+      "type": "code",
+      "label": "The session stops: insufficient balance",
+      "note": "",
+      "position": { "x": 0, "y": 1120 },
+      "parentId": null,
+      "join": "any",
+      "data": {
+        "codeKind": "lint",
+        "command": "error 50110 insufficient balance (1008)",
+        "passCriteria": "El corte real del periodo: 18 de las 55 sesiones registraron este error y en 15 fue el estado terminal. El trabajo hecho hasta ese punto se conserva; la sesion se reabre con un prompt de continuacion.",
+        "routes": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n1",
+      "target": "n2",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "El prompt y el workspace."
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "La sesion arranca con el modelo efectivo y la ventana de contexto."
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n4",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "Contexto suficiente para tocar el repo."
+    },
+    {
+      "id": "e4",
+      "source": "n4",
+      "target": "n5",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "Parte del trabajo se reparte a subagentes."
+    },
+    {
+      "id": "e5",
+      "source": "n4",
+      "target": "n6",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "La tarea encaja con una skill publicada."
+    },
+    {
+      "id": "e6",
+      "source": "n5",
+      "target": "n7",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "El subagente devuelve y se verifica."
+    },
+    {
+      "id": "e7",
+      "source": "n6",
+      "target": "n7",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "La skill define el procedimiento y sus verificaciones."
+    },
+    {
+      "id": "e8",
+      "source": "n7",
+      "target": "n8",
+      "kind": "pass",
+      "label": "",
+      "contextNote": "Los checks pasan."
+    },
+    {
+      "id": "e9",
+      "source": "n7",
+      "target": "n4",
+      "kind": "fail",
+      "label": "",
+      "contextNote": "Un check falla y el agente vuelve a trabajar."
+    },
+    {
+      "id": "e10",
+      "source": "n4",
+      "target": "n9",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "La sesion llega a su tope de saldo."
+    },
+    {
+      "id": "e11",
+      "source": "n9",
+      "target": "n1",
+      "kind": "flow",
+      "label": "",
+      "contextNote": "Se reabre con un prompt de continuacion."
+    }
+  ]
+}

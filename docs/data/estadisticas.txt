@@ -1,0 +1,76 @@
+ESTADISTICAS DE LA ERA MCODE
+============================================================
+
+sesiones de trabajo:	55
+sesiones de subagente:	26
+mensajes:	7449
+mensajes de usuario:	180
+tool calls:	7600
+tool calls con error:	268
+archivos distintos escritos:	491
+
+MODELOS
+  38	minimax/MiniMax-M3.1-Flash
+  16	minimax/MiniMax-M3.1-Flash-Preview
+  1	minimax/MiniMax-M3
+
+HERRAMIENTAS
+  3966	bash
+  1275	edit
+  1006	read
+  396	task_output
+  337	write
+  229	grep
+  147	todowrite
+  78	web_search
+  63	web_fetch
+  27	task
+  25	ask_user
+  15	skill
+  12	glob
+  11	task_stop
+  9	task_query
+  3	tool_search
+  1	get_goal
+
+SEMANAS
+  2026-W39	5 ses	853 tc	805 msgs
+  2026-W40	2 ses	587 tc	597 msgs
+  2026-W41	2 ses	211 tc	214 msgs
+  2026-W42	8 ses	411 tc	420 msgs
+  2026-W43	6 ses	956 tc	919 msgs
+  2026-W44	10 ses	1336 tc	1207 msgs
+  2026-W45	4 ses	476 tc	445 msgs
+  2026-W46	3 ses	874 tc	853 msgs
+  2026-W47	7 ses	921 tc	873 msgs
+  2026-W48	8 ses	975 tc	1116 msgs
+
+PROYECTOS
+  1303	5 ses	55 arch	/home/gris96/.hermes/workspace/ACTIVE/vistera
+  673	4 ses	54 arch	/home/gris96/.hermes/workspace/ACTIVE/repociv
+  658	3 ses	40 arch	/home/gris96/Projects/lastlight
+  654	3 ses	40 arch	/home/gris96/.hermes/workspace/ACTIVE/neural-creature-arena
+  582	1 ses	27 arch	/home/gris96/.hermes/workspace/ACTIVE/graphium
+  501	5 ses	23 arch	/home/gris96
+  481	2 ses	34 arch	/home/gris96/.hermes/workspace/ACTIVE/mesa-de-rol
+  475	2 ses	26 arch	/home/gris96/.hermes/workspace/ACTIVE/colonAI
+  444	4 ses	73 arch	/home/gris96/.hermes/workspace/ACTIVE
+  363	2 ses	41 arch	/home/gris96/.hermes/workspace/ACTIVE/citation-nexus
+  315	1 ses	11 arch	/home/gris96/.hermes/workspace/ACTIVE/CARCOSA
+  244	1 ses	10 arch	/home/gris96/Projects
+  216	1 ses	10 arch	/home/gris96/lab/l4d2-repack-audit
+  195	1 ses	23 arch	/home/gris96/.hermes/workspace/ACTIVE/orc-hold
+  171	1 ses	16 arch	/home/gris96/.hermes/workspace/ACTIVE/singevery
+  82	2 ses	7 arch	/home/gris96/.hermes/workspace/ACTIVE/ps4-linux/research/steamos
+  78	1 ses	4 arch	/home/gris96/wt/wow-tsm-mcode
+  55	1 ses	5 arch	/home/gris96/wt/wow-p0-ui
+  51	1 ses	2 arch	/home/gris96/.hermes/workspace/ACTIVE/baxter-search/paralelo
+  32	1 ses	3 arch	/home/gris96/wt/wow-grafo-mcode
+  19	4 ses	0 arch	/home/gris96/.hermes/workspace/repos/SAIR/lean-kernel-challenge
+  8	1 ses	0 arch	/home/gris96/.hermes/workspace/ACTIVE/hermes-gadget-p71
+  0	1 ses	0 arch	/home/gris96/.hermes/workspace/ACTIVE/formal-math-lab
+  0	3 ses	0 arch	/home/gris96/.local/share/hermes-game-dev/verification/workspace
+  0	1 ses	0 arch	/home/gris96/.hermes/workspace/ACTIVE/vitrina/.workshop/smoke-repo
+  0	1 ses	0 arch	/tmp
+  0	1 ses	0 arch	/home/gris96/.hermes/cache/scratch
+  0	1 ses	0 arch	/home/gris96/wt/wow-grafo

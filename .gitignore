@@ -1,0 +1,14 @@
+# vitrina: workshop and agent folders stay out of the showcase
+.workshop/
+.claude/
+.codex/
+.cursor/
+.hermes/
+.gemini/
+.opencode/
+.devin/
+.specstory/
+
+# python bytecode from the mining script
+__pycache__/
+*.pyc

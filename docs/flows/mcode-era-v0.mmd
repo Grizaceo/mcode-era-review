@@ -1,0 +1,21 @@
+flowchart TD
+  n1(["You describe the work in a session"])
+  n2[["MiniMax Code runtime opens a work session"]]
+  n3["The model reads the repo, the plan and the conventions"]
+  n4[["bash · read · grep · edit · write"]]
+  n5[["Subagents: explore · worker · verifier"]]
+  n6[["Skills: vitrina · mcode-tools · cua-driver"]]
+  n7{"Do the checks pass?"}
+  n8(["Deliverable: code, audit or report"])
+  n9[["The session stops: insufficient balance"]]
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5
+  n4 --> n6
+  n5 --> n7
+  n6 --> n7
+  n7 -->|"yes"| n8
+  n7 -->|"no"| n4
+  n4 --> n9
+  n9 --> n1

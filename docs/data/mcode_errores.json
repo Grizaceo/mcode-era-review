@@ -1,0 +1,65 @@
+{
+ "total_failures": 268,
+ "reasons": {
+  "old_string no coincide (archivo cambio o whitespace)": 44,
+  "exit code != 0 (exitCode=1)": 120,
+  "old_string no unico": 2,
+  "bloqueado por politica de seguridad local": 11,
+  "exit code != 0 (exitCode=2)": 18,
+  "bash: signaled": 18,
+  "edit: otro": 6,
+  "read: archivo no encontrado o ilegible": 6,
+  "grep: sin coincidencias o error": 4,
+  "exit code != 0 (exitCode=128)": 1,
+  "bash: otro": 13,
+  "web_fetch: fallo de red/HTTP": 12,
+  "exit code != 0 (exitCode=127)": 1,
+  "exit code != 0 (exitCode=7)": 4,
+  "todowrite: otro": 1,
+  "task: fallo de subagente": 1,
+  "exit code != 0 (exitCode=8)": 2,
+  "write: fallo de escritura": 2,
+  "exit code != 0 (exitCode=234)": 1,
+  "glob: otro": 1
+ },
+ "by_tool": {
+  "edit": {
+   "old_string no coincide (archivo cambio o whitespace)": 44,
+   "old_string no unico": 2,
+   "edit: otro": 6
+  },
+  "bash": {
+   "exit code != 0 (exitCode=1)": 120,
+   "bloqueado por politica de seguridad local": 11,
+   "exit code != 0 (exitCode=2)": 18,
+   "bash: signaled": 18,
+   "exit code != 0 (exitCode=128)": 1,
+   "bash: otro": 13,
+   "exit code != 0 (exitCode=127)": 1,
+   "exit code != 0 (exitCode=7)": 4,
+   "exit code != 0 (exitCode=8)": 2,
+   "exit code != 0 (exitCode=234)": 1
+  },
+  "read": {
+   "read: archivo no encontrado o ilegible": 6
+  },
+  "grep": {
+   "grep: sin coincidencias o error": 4
+  },
+  "web_fetch": {
+   "web_fetch: fallo de red/HTTP": 12
+  },
+  "todowrite": {
+   "todowrite: otro": 1
+  },
+  "task": {
+   "task: fallo de subagente": 1
+  },
+  "write": {
+   "write: fallo de escritura": 2
+  },
+  "glob": {
+   "glob: otro": 1
+  }
+ }
+}

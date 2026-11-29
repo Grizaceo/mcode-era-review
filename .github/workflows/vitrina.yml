@@ -1,0 +1,30 @@
+# Installed by vitrina init. Agents cannot edit this file: their GitHub identity has no workflow permission.
+name: vitrina
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  vitrina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # The checker comes from a pinned, hashed release, never from the pull request it evaluates.
+      - name: Install vitrina ${{ env.VITRINA_VERSION }}
+        env:
+          VITRINA_VERSION: "0.1.0"
+          VITRINA_SHA256: "PENDING-RELEASE"
+        run: |
+          curl -fsSL -o vitrina.tgz "https://github.com/Grizaceo/vitrina/releases/download/v${VITRINA_VERSION}/vitrina-${VITRINA_VERSION}.tgz"
+          echo "${VITRINA_SHA256}  vitrina.tgz" | sha256sum -c -
+          npm install -g ./vitrina.tgz
+      - run: vitrina check . --base "origin/${{ github.base_ref || 'main' }}"
+      - if: github.event_name == 'pull_request'
+        run: vitrina check --trailers "origin/${{ github.base_ref }}..HEAD"

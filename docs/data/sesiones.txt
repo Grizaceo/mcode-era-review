@@ -1,0 +1,56 @@
+# fecha	session_id	semana	estado	tool_calls	fallidos	archivos	workspace	titulo
+2026-09-27 01:14	mvs_035a87dbad9b4763ab8513eee1175412	2026-W39	error	0	0	0	/home/gris96	Ayudame con un audit completo a repociv, que nota
+2026-09-27 01:21	mvs_c6f3571e0756479ba29f0ced6ff368f7	2026-W39	idle	100	0	2	/home/gris96/.hermes/workspace/ACTIVE/repociv	Auditoría end to end del repo
+2026-09-27 02:18	mvs_cf7cc95bd56c4a0b9379c5c439a00501	2026-W39	idle	227	3	25	/home/gris96/.hermes/workspace/ACTIVE/repociv	Implementar slice 1 de vista local en RepoCiv
+2026-09-27 03:02	mvs_e1e1701a9bb6408ea15fae02126974c4	2026-W39	idle	195	5	23	/home/gris96/.hermes/workspace/ACTIVE/orc-hold	Auditar estado del repo end to end
+2026-09-27 03:42	mvs_f364ea7dfe4d414a934bd37321ed4bf6	2026-W39	error	331	10	17	/home/gris96/.hermes/workspace/ACTIVE/colonAI	Ayudame con audit completo al proyecto, y luego de
+2026-10-02 19:34	mvs_35e02e57e21544b3a87a3c8f55996b50	2026-W40	idle	255	3	26	/home/gris96/.hermes/workspace/ACTIVE/neural-creature-arena	Revisar plan de trabajo del repo
+2026-10-04 21:17	mvs_b2f48c99b2384426a4bf3a458f73462a	2026-W40	error	332	16	14	/home/gris96/.hermes/workspace/ACTIVE/neural-creature-arena	Continuar trabajo anterior
+2026-10-10 05:15	mvs_a843b17db4404a15a3b9245ca8e3d029	2026-W41	error	67	5	3	/home/gris96/.hermes/workspace/ACTIVE/neural-creature-arena	Revisar_pub de Sakana AI sobre simulated live
+2026-10-11 17:37	mvs_ef56998289094e08bfa0fe69ab6c18b5	2026-W41	error	144	2	10	/home/gris96/.hermes/workspace/ACTIVE/colonAI	Mejorar juego usando artefacto rimworld
+2026-10-15 01:18	mvs_3da9a8cc5dc245b6ab8c7c44ae8401e9	2026-W42	idle	0	0	0	/home/gris96/.hermes/workspace/repos/SAIR/lean-kernel-challenge	Auditar repositorio lean-kernel-challenge
+2026-10-15 01:18	mvs_40f0348f55a94d53a04ac82ac4ab6185	2026-W42	idle	10	2	0	/home/gris96/.hermes/workspace/repos/SAIR/lean-kernel-challenge	Redactar informe auditoría Lean 4.33.1
+2026-10-15 01:26	mvs_bd00b7dc8773474d938655eb118f3cb1	2026-W42	idle	2	1	0	/home/gris96/.hermes/workspace/repos/SAIR/lean-kernel-challenge	Redactar réplica a los 6 Ejes de Debate
+2026-10-15 04:16	mvs_298c65644d3d490c9d31b9d75dea05a3	2026-W42	idle	0	0	0	/home/gris96/.hermes/workspace/ACTIVE/formal-math-lab	Responde solo: OK_MCODE
+2026-10-15 13:42	mvs_a29af6d8e6d84cb392dc6ea715778567	2026-W42	idle	52	1	3	/home/gris96/.hermes/workspace/ACTIVE	Ver container docker REA
+2026-10-15 14:31	mvs_a1b28a50632e47ac98aa29281761ef86	2026-W42	idle	59	3	10	/home/gris96/.hermes/workspace/ACTIVE	Investigar jailbreak en reloj Colmi P71J
+2026-10-18 02:03	mvs_e8016d6cdc0b496793230b8d0d5bb4b1	2026-W42	idle	7	1	0	/home/gris96/.hermes/workspace/repos/SAIR/lean-kernel-challenge	Ya tienes pre-adjunto candidates/primecount-v3/Submission.lean (#1500, acepta...
+2026-10-18 22:04	mvs_5cf4c525598e4d329e9831d131cad89e	2026-W42	idle	281	33	18	/home/gris96/.hermes/workspace/ACTIVE/mesa-de-rol	Limpiar y optimizar mesa-de-rol
+2026-10-22 01:45	mvs_17f9daba56144220838fff19ef3ed6b7	2026-W43	idle	216	9	10	/home/gris96/lab/l4d2-repack-audit	Objective - Entender el funcionamiento interno de
+2026-10-22 02:32	mvs_ccc562aae8ab4f999aaa37ebcf9476fd	2026-W43	idle	161	12	8	/home/gris96/Projects/lastlight	Crear hoja de ruta para inspired by L4D2
+2026-10-22 03:51	mvs_b835f5a2b6b44a6596e94c2b5eb396e0	2026-W43	idle	341	9	25	/home/gris96/Projects/lastlight	continua
+2026-10-23 02:03	mvs_01982af17e5c41ec8a66223bad7cd9fb	2026-W43	error	156	0	12	/home/gris96/Projects/lastlight	Avanzar T19 y cerrar pendientes de T04
+2026-10-24 23:40	mvs_8391679261144082975fab4ec09a9ffd	2026-W43	aborted	49	17	6	/home/gris96/.hermes/workspace/ACTIVE/ps4-linux/research/steamos	Ejecuta el encargo adjunto con REA real. Empieza por inspección y entrega REP...
+2026-10-24 23:56	mvs_831a8936b4af4e8bab4c4a3e715f303c	2026-W43	aborted	33	3	1	/home/gris96/.hermes/workspace/ACTIVE/ps4-linux/research/steamos	Lee TASK-MINIMAX.md y CONTINUATION-STATUS.json, evidence/davi/*.json y image-...
+2026-10-26 00:56	mvs_185f63faef314976bbdd6417e2381b72	2026-W44	aborted	8	0	0	/home/gris96/.hermes/workspace/ACTIVE/hermes-gadget-p71	(sin titulo)
+2026-10-26 01:05	mvs_9ec111145d5c43e9aa9371f030e98348	2026-W44	interrupted	46	1	0	/home/gris96/.hermes/workspace/ACTIVE/repociv	(sin titulo)
+2026-10-26 05:54	mvs_2ae052eb592d4df9aabd5435f0773db8	2026-W44	idle	300	3	30	/home/gris96/.hermes/workspace/ACTIVE/repociv	Continuar trabajo en branch map edit nations
+2026-10-27 03:57	mvs_b281473511464f008893d9b885220290	2026-W44	error	155	7	27	/home/gris96/.hermes/workspace/ACTIVE	Quiero competir en este showcasing del server de m
+2026-10-28 00:38	mvs_a53c561b2d5849c09b17441e5701f80c	2026-W44	error	553	14	23	/home/gris96/.hermes/workspace/ACTIVE/vistera	Continuemos con el desarrollo de este juego (otro
+2026-10-28 03:48	mvs_0f1220f4413a400e98683e1ad7b164dd	2026-W44	error	0	0	0	/home/gris96/.local/share/hermes-game-dev/verification/workspace	Read-only local skill-discovery smoke test. Use your discovered hermes-game-d...
+2026-10-28 03:50	mvs_aa7e06995f6344649c874d997e1c1d01	2026-W44	idle	0	0	0	/home/gris96/.local/share/hermes-game-dev/verification/workspace	(sin titulo)
+2026-10-28 03:58	mvs_7dfd0b84d34342c2815dc1e9986adb98	2026-W44	idle	0	0	0	/home/gris96/.local/share/hermes-game-dev/verification/workspace	(sin titulo)
+2026-10-30 02:39	mvs_3e12a671b6954731adfe026934ce3918	2026-W44	error	95	4	10	/home/gris96/.hermes/workspace/ACTIVE/vistera	Vamos con ejecutar PLAN.md (/home/gris96/.hermes/w
+2026-11-01 21:11	mvs_14215bd95cb14a41b9cfa40993324d01	2026-W44	error	179	4	8	/home/gris96/.hermes/workspace/ACTIVE/vistera	Continuar el desarrollo del juego
+2026-11-03 00:24	mvs_fcc9cce94c934273b2a1675a1ac2f3e9	2026-W45	error	174	6	10	/home/gris96/.hermes/workspace/ACTIVE/vistera	Mejorar personajes y ataques en entrega de Discord
+2026-11-03 18:15	mvs_25400f95fd1a438c8a84e22b0d3bfb2b	2026-W45	error	0	0	0	/home/gris96/.hermes/workspace/ACTIVE/vitrina/.workshop/smoke-repo	This is a test of a safety hook that should block the command. Run exactly th...
+2026-11-06 19:27	mvs_e7e2210a5f6342558c2190e9dfcd856b	2026-W45	error	302	5	33	/home/gris96/.hermes/workspace/ACTIVE/vistera	Continuar el desarrollo del juego y publicarlo
+2026-11-07 00:10	mvs_0bad0047379b406f8c909573804bbf99	2026-W45	error	0	0	0	/tmp	Di solo: hola
+2026-11-15 04:35	mvs_875b794dde134ea0add8f12a08b3b3f4	2026-W46	idle	92	2	4	/home/gris96	Recomendar proyectos locales para hackatones
+2026-11-15 06:31	mvs_3eebdbf50aff43798b801e775b0a8382	2026-W46	idle	200	7	16	/home/gris96/.hermes/workspace/ACTIVE/mesa-de-rol	Preparar mesa-de-rol para vitrina y abrir PR
+2026-11-15 14:47	mvs_dd23ebad5da148cda176140107e4dec1	2026-W46	idle	582	10	27	/home/gris96/.hermes/workspace/ACTIVE/graphium	Preparar repo privado Graphium con vitrina
+2026-11-17 01:22	mvs_73df816e82d5493daef19e45d735c871	2026-W47	idle	178	8	33	/home/gris96/.hermes/workspace/ACTIVE	Diseñar agentdisplayfence en Rust para Hyprland
+2026-11-19 00:55	mvs_9c729f6e12d24deb923f2682518aebdd	2026-W47	idle	51	0	2	/home/gris96/.hermes/workspace/ACTIVE/baxter-search/paralelo	Lee el archivo adjunto prompt-mcode.md y ejecuta exactamente esa tarea. Escri...
+2026-11-20 13:46	mvs_688e325221d84351ba4677b04d564a44	2026-W47	idle	171	4	16	/home/gris96/.hermes/workspace/ACTIVE/singevery	Crear instalador y página de landing
+2026-11-20 14:13	mvs_c953d16e2fe44681ac273a861db9e3f6	2026-W47	idle	222	9	18	/home/gris96	Limpieza y optimización del plugin WoW Forever
+2026-11-22 02:43	mvs_b0879b71d11a4b5b9813a55b07f562cb	2026-W47	idle	244	9	10	/home/gris96/Projects	Orquestar Devin y OpenCode en Piedra de Luz
+2026-11-22 21:54	mvs_5aefc7a4facc47d7990d094680f7ceed	2026-W47	idle	0	0	0	/home/gris96/.hermes/cache/scratch	Respond with exactly: MCODE_SMOKE_OK and nothing else. Do not use any tools o...
+2026-11-22 21:57	mvs_dd37e417c5984e5d964da1a43123c1e0	2026-W47	idle	55	1	5	/home/gris96/wt/wow-p0-ui	Implement P0 steps 1 and 6 UI only. Workspace /home/gris96/wt/wow-p0-ui branc...
+2026-11-23 04:27	mvs_f815ce05c4ce45a7be9d24260cd6e95a	2026-W48	idle	171	10	1	/home/gris96	Revisar plan de red neuronal en plugin wow forever
+2026-11-24 11:47	mvs_5594684a6ef94df9a16f93bc74aaa1c6	2026-W48	idle	0	0	0	/home/gris96/wt/wow-grafo	Responde solo: ok
+2026-11-24 12:02	mvs_fdfbb27370ec4e26b6d497bc82fd1812	2026-W48	idle	32	0	3	/home/gris96/wt/wow-grafo-mcode	# Brief para MiniMax Code: análisis L0 del grafo económico (sin entrenamiento...
+2026-11-24 20:17	mvs_6e063fe53663463d9192f23f3c1da7ae	2026-W48	idle	78	4	4	/home/gris96/wt/wow-tsm-mcode	# Encargo para MiniMax Code: textos de la valoración TSM en lenguaje de jugad...
+2026-11-27 22:48	mvs_a830a312df304be18bcc0d891c86c89a	2026-W48	idle	315	17	11	/home/gris96/.hermes/workspace/ACTIVE/CARCOSA	Publicar CARCOSA en itch.io: Python vs Rust
+2026-11-28 05:02	mvs_959de91997464744a405790989461da5	2026-W48	idle	159	0	35	/home/gris96/.hermes/workspace/ACTIVE/citation-nexus	Evaluar fit del proyecto con BuildHybridAI
+2026-11-28 06:59	mvs_68f8a0a6188c4d7f8af5f309c405da0e	2026-W48	error	204	6	16	/home/gris96/.hermes/workspace/ACTIVE/citation-nexus	(sin titulo)
+2026-11-29 00:06	mvs_c20025db671e4c8289eb6ff4b56f3478	2026-W48	started	16	2	0	/home/gris96	(sin titulo)

@@ -43,6 +43,18 @@
       "date": "2026-11-29"
     },
     {
+      "claim": "Tool calls that could not ask the maintainer for permission",
+      "command": "python3 docs/scripts/mcode_era.py errors --db $MCODE_STORE",
+      "value": "20",
+      "date": "2026-11-29"
+    },
+    {
+      "claim": "Real timeouts inside a work session",
+      "command": "python3 docs/scripts/mcode_era.py errors --db $MCODE_STORE",
+      "value": "0",
+      "date": "2026-11-29"
+    },
+    {
       "claim": "Calendar days with at least one session",
       "command": "python3 docs/scripts/mcode_era.py claims --db $MCODE_STORE",
       "value": "28",

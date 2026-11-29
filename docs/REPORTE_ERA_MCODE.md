@@ -22,7 +22,7 @@ El informe tiene una regla: **cada cifra se regenera**. El script que lo produce
 | Tool calls | **7.600** |
 | Tool calls con estado de error | 268 (3,5 %) |
 | Tool calls con timeout real en sesiones de trabajo | 0 (los 3 timeouts del periodo cayeron en subagentes) |
-| Tool calls que no pudieron pedir permiso al usuario | 21 (`HOST_CAPABILITY_UNAVAILABLE`) |
+| Tool calls que no pudieron pedir permiso al usuario | 20 (`HOST_CAPABILITY_UNAVAILABLE`) |
 | Comandos de shell terminados por SIGTERM | 18 |
 | Archivos distintos escritos o editados | 491 |
 | Horas de sesión acumuladas | 352,5 (cota superior; incluye paralelismo e inactividad) |
@@ -80,17 +80,19 @@ Ritmo semanal (tool calls): W39 853 · W40 587 · W41 211 · W42 411 · W43 956 
 | `exit code 1` (comando que podía fallar: `grep` sin coincidencias, test en rojo) | 120 | 44,8 % |
 | `edit`: ancla vencida, el archivo cambió desde la lectura | 44 | 16,4 % |
 | `exit code 2` (uso incorrecto de un comando) | 18 | 6,7 % |
-| Comando terminado por SIGTERM por el runtime | 18 | 6,7 % |
-| `bash`: sin `execution.reason` (`HOST_CAPABILITY_UNAVAILABLE`) | 13 | 4,9 % |
-| `web_fetch`: fallo de red o HTTP | 12 | 4,5 % |
+| Comando terminado por señal (SIGTERM/SIGKILL) del runtime | 18 | 6,7 % |
+| `bash`: el host no pudo pedir permiso | 12 | 4,5 % |
 | Bloqueado por la política de seguridad local | 11 | 4,1 % |
+| `web_fetch`: fallo de red o HTTP | 9 | 3,4 % |
 | `edit`: error de validación de argumentos | 6 | 2,2 % |
-| `read`: archivo no encontrado o ilegible | 6 | 2,2 % |
+| `read`: el host no pudo pedir permiso | 5 | 1,9 % |
 | `grep`: sin coincidencias o error | 4 | 1,5 % |
-| Resto (exit codes 7, 8, 127, 128, 234; `old_string` no único; `write`; `glob`; `todowrite`; `task`) | 16 | 6,0 % |
+| `web_fetch`: el host no pudo pedir permiso | 3 | 1,1 % |
+| Resto (exit codes 7, 8, 127, 128; `old_string` no único; `write`; `read`; `glob`; `todowrite`; `task`; `bash` abortado) | 18 | 6,7 % |
 
-Las tres primeras filas son el 68 % del total y **ninguna es un fallo del arnés**: son
-comandos que fallaron como se esperaba.
+Las tres primeras filas son el 67,9 % del total y **ninguna es un fallo del arnés**: son
+comandos que fallaron como se esperaba. Sumando las tres filas de "el host no pudo pedir
+permiso", son 20 tool calls.
 
 ---
 
@@ -263,9 +265,9 @@ itch.io (315 tool calls). Evaluación de fit de `citation-nexus` con BuildHybrid
    que no existen, `grep` que sale con 1, comandos largos que se pasan de tiempo. El
    harness podría distinguir "el comando falló" de "el agente se equivocó", y el informe
    de errores lo hace, pero el agente recibe el mismo código de salida para ambos.
-5. **El host a veces no puede pedir permiso.** 21 tool calls devolvieron
+5. **El host a veces no puede pedir permiso.** 20 tool calls devolvieron
    `HOST_CAPABILITY_UNAVAILABLE: this Runtime host cannot prompt for permission`
-   (13 `bash`, 5 `read`, 3 `web_fetch`), todas en mensajes servidos por la vía `api`.
+   (12 `bash`, 5 `read`, 3 `web_fetch`), todas en mensajes servidos por la vía `api`.
    No hay aviso ni reintento: la llamada muere. En un agente que trabaja con permisos
    es un punto ciego, porque no existe el fallback razonable (reintentar, o degradar a
    una vía que no necesite permiso).
@@ -345,7 +347,8 @@ WHERE error_code IN (50110, 50113);
 | `docs/scripts/mcode_era.py claims` | Las cifras de la sección 1, con su comando |
 | `docs/scripts/mcode_era.py errors` | La taxonomía de fallos de la sección 6 |
 | `docs/scripts/mcode_era.py inventory` | El desglose por proyecto, por semana y por herramienta |
-| `docs/scripts/mcode_era.py report` | `docs/data/sesiones.txt` y `docs/data/estadisticas.txt` |
+| `docs/scripts/mcode_era.py report` | `docs/data/sesiones.txt`, `docs/data/estadisticas.txt` e `docs/INVENTARIO_SESIONES.md` |
+| `docs/scripts/build_web.py` | La versión web estática del informe en `docs/web/dist/` (los números salen de los JSON, no están escritos a mano) |
 
 Los datos crudos quedan en `docs/data/`: el inventario de las 55 sesiones
 (`sesiones.txt`), los contadores (`estadisticas.txt`) y las dos salidas en JSON

@@ -16,7 +16,7 @@ This is a report, not a product. It covers one window of real work, and every fi
 | Tool calls executed | 7,600 | `claims` |
 | Tool calls that ended in an error state | 268 | `errors` |
 | Real timeouts inside a work session | 0 | `errors` |
-| Tool calls that could not ask me for permission | 21 | `errors` |
+| Tool calls that could not ask me for permission | 20 | `errors` |
 | Distinct files written or edited | 491 | `claims` |
 | Days with at least one session | 28 | `claims` |
 | Subagent sessions | 26 | `claims` |
@@ -26,7 +26,7 @@ This is a report, not a product. It covers one window of real work, and every fi
 
 Two findings matter more than the totals.
 
-The harness was stable. No work session died from a timeout. Twenty-one tool calls failed because the runtime host could not ask me for permission, and most of the remaining error states are ordinary shell exits with a non-zero code. The recurring one is the `edit` tool refusing a stale anchor. The agent recovered from all of them without a session dying.
+The harness was stable. No work session died from a timeout. Twenty tool calls failed because the runtime host could not ask me for permission, and most of the remaining error states are ordinary shell exits with a non-zero code. The recurring one is the `edit` tool refusing a stale anchor. The agent recovered from all of them without a session dying.
 
 The account balance was the hard stop. Eighteen sessions recorded `insufficient balance (1008)`, and in fifteen of them that error was the terminal state. The work already on disk survived; the session did not, and had to be reopened with a continuation prompt. That, not the model, is what limited long runs.
 

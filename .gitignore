@@ -12,3 +12,6 @@
 # python bytecode from the mining script
 __pycache__/
 *.pyc
+
+# build output of the static web version
+docs/web/dist/

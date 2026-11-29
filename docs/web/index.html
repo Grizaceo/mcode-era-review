@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMax Code — nueve semanas de trabajo real, medido</title>
+<meta name="description" content="Qué se ve cuando nueve semanas de trabajo de ingeniería con MiniMax Code se miden contra el propio almacén de sesiones del agente. Cada cifra se regenera con un script.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="dot"></span>
+    <span class="brand-text">mcode-era-review</span>
+  </a>
+  <nav class="topnav">
+    <a href="#work" data-i18n="nav.work">Qué se construyó</a>
+    <a href="#pace" data-i18n="nav.pace">Ritmo</a>
+    <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+    <a href="#errors" data-i18n="nav.errors">Fallos</a>
+    <a href="#friction" data-i18n="nav.friction">Fricción</a>
+    <a href="#asks" data-i18n="nav.asks">Peticiones</a>
+    <a href="#inventory" data-i18n="nav.inventory">Inventario</a>
+    <button id="lang-toggle" type="button" aria-label="Cambiar idioma">EN</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="kicker" data-i18n="hero.kicker">Informe de uso · MiniMax Code</p>
+    <h1 data-i18n="hero.title">Nueve semanas de trabajo real, medidas contra el propio almacén de sesiones del agente</h1>
+    <p class="lead" data-i18n="hero.lead"></p>
+
+    <div class="figures" id="figures"></div>
+
+    <p class="hero-note">
+      <span data-i18n="hero.note1">Cada cifra sale de la base local de sesiones del runtime y se regenera con un script de solo lectura.</span>
+      <span data-i18n="hero.note2">Los transcripts no se publican; cada sesión se referencia por su identificador.</span>
+    </p>
+  </section>
+
+  <section id="work" class="band">
+    <div class="band-head">
+      <h2 data-i18n="work.title">Qué se construyó</h2>
+      <p class="band-sub" data-i18n="work.sub"></p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="pace" class="band alt">
+    <div class="band-head">
+      <h2 data-i18n="pace.title">Ritmo</h2>
+      <p class="band-sub" data-i18n="pace.sub"></p>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart" id="chart-week"></div>
+      <p class="chart-note" data-i18n="pace.note"></p>
+    </div>
+  </section>
+
+  <section id="projects" class="band">
+    <div class="band-head">
+      <h2 data-i18n="projects.title">Dónde se fue el tiempo</h2>
+      <p class="band-sub" data-i18n="projects.sub"></p>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart" id="chart-projects"></div>
+      <p class="chart-note" data-i18n="projects.note"></p>
+    </div>
+  </section>
+
+  <section id="errors" class="band alt">
+    <div class="band-head">
+      <h2 data-i18n="errors.title">El arnés se sostuvo</h2>
+      <p class="band-sub" data-i18n="errors.sub"></p>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart" id="chart-errors"></div>
+      <p class="chart-note" data-i18n="errors.note"></p>
+    </div>
+  </section>
+
+  <section id="friction" class="band">
+    <div class="band-head">
+      <h2 data-i18n="friction.title">La parte honesta</h2>
+      <p class="band-sub" data-i18n="friction.sub"></p>
+    </div>
+    <div class="split">
+      <div class="col">
+        <h3 class="col-head good" data-i18n="friction.good">Lo que funcionó de verdad</h3>
+        <ul id="list-good" class="clean"></ul>
+      </div>
+      <div class="col">
+        <h3 class="col-head bad" data-i18n="friction.bad">Lo que dolió</h3>
+        <ul id="list-bad" class="clean"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="asks" class="band alt">
+    <div class="band-head">
+      <h2 data-i18n="asks.title">Qué pediría al equipo</h2>
+      <p class="band-sub" data-i18n="asks.sub"></p>
+    </div>
+    <ol id="list-asks" class="numbered"></ol>
+  </section>
+
+  <section id="inventory" class="band">
+    <div class="band-head">
+      <h2 data-i18n="inventory.title">Inventario de sesiones</h2>
+      <p class="band-sub" data-i18n="inventory.sub"></p>
+    </div>
+    <div class="table-tools">
+      <input id="filter" type="search" placeholder="" autocomplete="off">
+      <span id="count"></span>
+    </div>
+    <div class="table-scroll">
+      <table id="sessions">
+        <thead>
+          <tr>
+            <th data-i18n="inventory.th.date">Fecha</th>
+            <th data-i18n="inventory.th.session">Sesión</th>
+            <th data-i18n="inventory.th.status">Estado</th>
+            <th class="num" data-i18n="inventory.th.calls">Tool calls</th>
+            <th class="num" data-i18n="inventory.th.failed">Fallidos</th>
+            <th class="num" data-i18n="inventory.th.files">Archivos</th>
+            <th data-i18n="inventory.th.workspace">Workspace</th>
+            <th data-i18n="inventory.th.title">Título</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="repro" class="band alt">
+    <div class="band-head">
+      <h2 data-i18n="repro.title">Cómo reproducirlo</h2>
+      <p class="band-sub" data-i18n="repro.sub"></p>
+    </div>
+    <pre><code>export MCODE_STORE=~/.minimax/v2/sqlite/runtime-state.sqlite
+python3 docs/scripts/mcode_era.py claims --db "$MCODE_STORE"
+python3 docs/scripts/mcode_era.py errors --db "$MCODE_STORE"
+python3 docs/scripts/mcode_era.py report  --db "$MCODE_STORE" --out docs/data</code></pre>
+    <p class="chart-note" data-i18n="repro.note"></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>
+    <span data-i18n="foot.left">Informe generado por MiniMax Code (mcode) el 2026-11-29 desde datos locales.</span>
+    <span data-i18n="foot.right">MIT · Cristobal / Grizaceo</span>
+  </p>
+  <p class="foot-links">
+    <a href="https://github.com/Grizaceo/mcode-era-review" id="repo-link">github.com/Grizaceo/mcode-era-review</a>
+  </p>
+</footer>
+
+<script id="payload" type="application/json"><!--PAYLOAD--></script>
+<script src="app.js"></script>
+</body>
+</html>

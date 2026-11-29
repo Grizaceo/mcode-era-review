@@ -1,4 +1,5 @@
 {
+ "distinct_files_written": 491,
  "projects": {
   "/home/gris96": {
    "sessions": 5,
@@ -420,6 +421,7 @@
    "messages": 7,
    "user_messages": 7,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -436,6 +438,7 @@
    "messages": 94,
    "user_messages": 3,
    "tool_calls": 100,
+   "failed": 0,
    "files_written": 2
   },
   {
@@ -452,6 +455,7 @@
    "messages": 212,
    "user_messages": 3,
    "tool_calls": 227,
+   "failed": 3,
    "files_written": 25
   },
   {
@@ -468,6 +472,7 @@
    "messages": 173,
    "user_messages": 3,
    "tool_calls": 195,
+   "failed": 5,
    "files_written": 23
   },
   {
@@ -484,6 +489,7 @@
    "messages": 319,
    "user_messages": 4,
    "tool_calls": 331,
+   "failed": 10,
    "files_written": 17
   },
   {
@@ -500,6 +506,7 @@
    "messages": 258,
    "user_messages": 6,
    "tool_calls": 255,
+   "failed": 3,
    "files_written": 26
   },
   {
@@ -516,6 +523,7 @@
    "messages": 339,
    "user_messages": 8,
    "tool_calls": 332,
+   "failed": 16,
    "files_written": 14
   },
   {
@@ -532,6 +540,7 @@
    "messages": 69,
    "user_messages": 5,
    "tool_calls": 67,
+   "failed": 5,
    "files_written": 3
   },
   {
@@ -548,6 +557,7 @@
    "messages": 145,
    "user_messages": 4,
    "tool_calls": 144,
+   "failed": 2,
    "files_written": 10
   },
   {
@@ -564,6 +574,7 @@
    "messages": 2,
    "user_messages": 1,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -580,6 +591,7 @@
    "messages": 12,
    "user_messages": 2,
    "tool_calls": 10,
+   "failed": 2,
    "files_written": 0
   },
   {
@@ -596,6 +608,7 @@
    "messages": 6,
    "user_messages": 2,
    "tool_calls": 2,
+   "failed": 1,
    "files_written": 0
   },
   {
@@ -612,6 +625,7 @@
    "messages": 2,
    "user_messages": 1,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -628,6 +642,7 @@
    "messages": 62,
    "user_messages": 3,
    "tool_calls": 52,
+   "failed": 1,
    "files_written": 3
   },
   {
@@ -644,6 +659,7 @@
    "messages": 54,
    "user_messages": 6,
    "tool_calls": 59,
+   "failed": 3,
    "files_written": 10
   },
   {
@@ -660,6 +676,7 @@
    "messages": 8,
    "user_messages": 1,
    "tool_calls": 7,
+   "failed": 1,
    "files_written": 0
   },
   {
@@ -676,6 +693,7 @@
    "messages": 274,
    "user_messages": 4,
    "tool_calls": 281,
+   "failed": 33,
    "files_written": 18
   },
   {
@@ -692,6 +710,7 @@
    "messages": 214,
    "user_messages": 1,
    "tool_calls": 216,
+   "failed": 9,
    "files_written": 10
   },
   {
@@ -708,6 +727,7 @@
    "messages": 159,
    "user_messages": 3,
    "tool_calls": 161,
+   "failed": 12,
    "files_written": 8
   },
   {
@@ -724,6 +744,7 @@
    "messages": 347,
    "user_messages": 6,
    "tool_calls": 341,
+   "failed": 9,
    "files_written": 25
   },
   {
@@ -740,6 +761,7 @@
    "messages": 146,
    "user_messages": 2,
    "tool_calls": 156,
+   "failed": 0,
    "files_written": 12
   },
   {
@@ -756,6 +778,7 @@
    "messages": 40,
    "user_messages": 1,
    "tool_calls": 49,
+   "failed": 17,
    "files_written": 6
   },
   {
@@ -772,6 +795,7 @@
    "messages": 13,
    "user_messages": 1,
    "tool_calls": 33,
+   "failed": 3,
    "files_written": 1
   },
   {
@@ -788,6 +812,7 @@
    "messages": 8,
    "user_messages": 2,
    "tool_calls": 8,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -804,6 +829,7 @@
    "messages": 34,
    "user_messages": 1,
    "tool_calls": 46,
+   "failed": 1,
    "files_written": 0
   },
   {
@@ -820,6 +846,7 @@
    "messages": 277,
    "user_messages": 2,
    "tool_calls": 300,
+   "failed": 3,
    "files_written": 30
   },
   {
@@ -836,6 +863,7 @@
    "messages": 132,
    "user_messages": 3,
    "tool_calls": 155,
+   "failed": 7,
    "files_written": 27
   },
   {
@@ -852,6 +880,7 @@
    "messages": 510,
    "user_messages": 12,
    "tool_calls": 553,
+   "failed": 14,
    "files_written": 23
   },
   {
@@ -868,6 +897,7 @@
    "messages": 1,
    "user_messages": 1,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -884,6 +914,7 @@
    "messages": 0,
    "user_messages": 0,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -900,6 +931,7 @@
    "messages": 0,
    "user_messages": 0,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -916,6 +948,7 @@
    "messages": 88,
    "user_messages": 1,
    "tool_calls": 95,
+   "failed": 4,
    "files_written": 10
   },
   {
@@ -932,6 +965,7 @@
    "messages": 157,
    "user_messages": 4,
    "tool_calls": 179,
+   "failed": 4,
    "files_written": 8
   },
   {
@@ -948,6 +982,7 @@
    "messages": 169,
    "user_messages": 3,
    "tool_calls": 174,
+   "failed": 6,
    "files_written": 10
   },
   {
@@ -964,6 +999,7 @@
    "messages": 1,
    "user_messages": 1,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -980,6 +1016,7 @@
    "messages": 274,
    "user_messages": 3,
    "tool_calls": 302,
+   "failed": 5,
    "files_written": 33
   },
   {
@@ -996,6 +1033,7 @@
    "messages": 1,
    "user_messages": 1,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -1012,6 +1050,7 @@
    "messages": 71,
    "user_messages": 2,
    "tool_calls": 92,
+   "failed": 2,
    "files_written": 4
   },
   {
@@ -1028,6 +1067,7 @@
    "messages": 204,
    "user_messages": 12,
    "tool_calls": 200,
+   "failed": 7,
    "files_written": 16
   },
   {
@@ -1044,6 +1084,7 @@
    "messages": 578,
    "user_messages": 7,
    "tool_calls": 582,
+   "failed": 10,
    "files_written": 27
   },
   {
@@ -1060,6 +1101,7 @@
    "messages": 149,
    "user_messages": 6,
    "tool_calls": 178,
+   "failed": 8,
    "files_written": 33
   },
   {
@@ -1076,6 +1118,7 @@
    "messages": 40,
    "user_messages": 1,
    "tool_calls": 51,
+   "failed": 0,
    "files_written": 2
   },
   {
@@ -1092,6 +1135,7 @@
    "messages": 170,
    "user_messages": 2,
    "tool_calls": 171,
+   "failed": 4,
    "files_written": 16
   },
   {
@@ -1108,6 +1152,7 @@
    "messages": 216,
    "user_messages": 4,
    "tool_calls": 222,
+   "failed": 9,
    "files_written": 18
   },
   {
@@ -1124,6 +1169,7 @@
    "messages": 244,
    "user_messages": 12,
    "tool_calls": 244,
+   "failed": 9,
    "files_written": 10
   },
   {
@@ -1140,6 +1186,7 @@
    "messages": 2,
    "user_messages": 1,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -1156,6 +1203,7 @@
    "messages": 52,
    "user_messages": 1,
    "tool_calls": 55,
+   "failed": 1,
    "files_written": 5
   },
   {
@@ -1172,6 +1220,7 @@
    "messages": 159,
    "user_messages": 3,
    "tool_calls": 171,
+   "failed": 10,
    "files_written": 1
   },
   {
@@ -1188,6 +1237,7 @@
    "messages": 2,
    "user_messages": 1,
    "tool_calls": 0,
+   "failed": 0,
    "files_written": 0
   },
   {
@@ -1204,6 +1254,7 @@
    "messages": 85,
    "user_messages": 1,
    "tool_calls": 32,
+   "failed": 0,
    "files_written": 3
   },
   {
@@ -1220,6 +1271,7 @@
    "messages": 233,
    "user_messages": 1,
    "tool_calls": 78,
+   "failed": 4,
    "files_written": 4
   },
   {
@@ -1236,6 +1288,7 @@
    "messages": 305,
    "user_messages": 7,
    "tool_calls": 315,
+   "failed": 17,
    "files_written": 11
   },
   {
@@ -1252,6 +1305,7 @@
    "messages": 138,
    "user_messages": 6,
    "tool_calls": 159,
+   "failed": 0,
    "files_written": 35
   },
   {
@@ -1268,6 +1322,7 @@
    "messages": 181,
    "user_messages": 1,
    "tool_calls": 204,
+   "failed": 6,
    "files_written": 16
   },
   {
@@ -1284,6 +1339,7 @@
    "messages": 13,
    "user_messages": 1,
    "tool_calls": 16,
+   "failed": 2,
    "files_written": 0
   }
  ]

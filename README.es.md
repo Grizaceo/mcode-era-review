@@ -1,4 +1,4 @@
-<!-- vitrina:translation-of README.md sha256=b73084ac19d1f34933cf5128b9e7c41c8049215a11b162fe819fe95548b078b6 -->
+<!-- vitrina:translation-of README.md sha256=c43e9e2d72bde0628570821a07c44ea681efce0e5fe24b2475532bc970010b30 -->
 # MiniMax Code, nueve semanas de trabajo real, medido
 
 [English version](README.md) · Esta es la traducción; el original en inglés manda.
@@ -17,7 +17,7 @@ Esto es un informe, no un producto. Cubre una ventana de trabajo real, y cada ci
 | Tool calls ejecutadas | 7.600 | `claims` |
 | Tool calls que terminaron en error | 268 | `errors` |
 | Timeouts reales dentro de una sesión de trabajo | 0 | `errors` |
-| Tool calls que no pudieron pedirme permiso | 21 | `errors` |
+| Tool calls que no pudieron pedirme permiso | 20 | `errors` |
 | Archivos distintos escritos o editados | 491 | `claims` |
 | Días con al menos una sesión | 28 | `claims` |
 | Sesiones de subagente | 26 | `claims` |
@@ -27,7 +27,7 @@ Esto es un informe, no un producto. Cubre una ventana de trabajo real, y cada ci
 
 Dos hallazgos importan más que las sumas.
 
-El arnés se mantuvo estable. Ninguna sesión de trabajo murió por un timeout. Veintiuna tool calls fallaron porque el host del runtime no pudo pedirme permiso, y casi todos los demás estados de error son salidas de shell con código distinto de cero. El que se repite es la herramienta `edit` rechazando un ancla vencida. El agente se recuperó de todos ellos sin que muriera ninguna sesión.
+El arnés se mantuvo estable. Ninguna sesión de trabajo murió por un timeout. Veinte tool calls fallaron porque el host del runtime no pudo pedirme permiso, y casi todos los demás estados de error son salidas de shell con código distinto de cero. El que se repite es la herramienta `edit` rechazando un ancla vencida. El agente se recuperó de todos ellos sin que muriera ninguna sesión.
 
 El saldo de la cuenta fue el corte duro. Dieciocho sesiones registraron `insufficient balance (1008)` y en quince de ellas ese error fue el estado terminal. El trabajo ya escrito en disco sobrevivió; la sesión no, y hubo que reabrirla con un prompt de continuación. Eso, y no el modelo, es lo que limitó las corridas largas.
 

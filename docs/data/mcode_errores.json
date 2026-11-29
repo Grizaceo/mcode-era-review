@@ -8,18 +8,21 @@
   "exit code != 0 (exitCode=2)": 18,
   "bash: signaled": 18,
   "edit: otro": 6,
-  "read: archivo no encontrado o ilegible": 6,
+  "no pudo pedir permiso (read)": 5,
   "grep: sin coincidencias o error": 4,
   "exit code != 0 (exitCode=128)": 1,
-  "bash: otro": 13,
-  "web_fetch: fallo de red/HTTP": 12,
+  "no pudo pedir permiso (bash)": 12,
+  "no pudo pedir permiso (web_fetch)": 3,
+  "bash: otro": 1,
   "exit code != 0 (exitCode=127)": 1,
   "exit code != 0 (exitCode=7)": 4,
+  "read: archivo no encontrado o ilegible": 1,
   "todowrite: otro": 1,
   "task: fallo de subagente": 1,
   "exit code != 0 (exitCode=8)": 2,
   "write: fallo de escritura": 2,
   "exit code != 0 (exitCode=234)": 1,
+  "web_fetch: fallo de red/HTTP": 9,
   "glob: otro": 1
  },
  "by_tool": {
@@ -34,20 +37,23 @@
    "exit code != 0 (exitCode=2)": 18,
    "bash: signaled": 18,
    "exit code != 0 (exitCode=128)": 1,
-   "bash: otro": 13,
+   "no pudo pedir permiso (bash)": 12,
+   "bash: otro": 1,
    "exit code != 0 (exitCode=127)": 1,
    "exit code != 0 (exitCode=7)": 4,
    "exit code != 0 (exitCode=8)": 2,
    "exit code != 0 (exitCode=234)": 1
   },
   "read": {
-   "read: archivo no encontrado o ilegible": 6
+   "no pudo pedir permiso (read)": 5,
+   "read: archivo no encontrado o ilegible": 1
   },
   "grep": {
    "grep: sin coincidencias o error": 4
   },
   "web_fetch": {
-   "web_fetch: fallo de red/HTTP": 12
+   "no pudo pedir permiso (web_fetch)": 3,
+   "web_fetch: fallo de red/HTTP": 9
   },
   "todowrite": {
    "todowrite: otro": 1

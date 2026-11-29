@@ -80,7 +80,7 @@ Tres más chicas, todas medidas:
   créditos, así que la única señal de costo que tengo es el error mismo.
 - Un editor que re-anclare. 46 fallos del editor fueron problemas de anclaje, y
   recuperarse costaba una lectura extra cada vez.
-- Un fallback cuando el host del runtime no puede pedir permiso. 21 tool calls
+- Un fallback cuando el host del runtime no puede pedir permiso. 20 tool calls
   murieron con `HOST_CAPABILITY_UNAVAILABLE` y sin reintento.
 
 ---

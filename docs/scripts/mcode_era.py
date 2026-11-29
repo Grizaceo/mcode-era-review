@@ -142,6 +142,7 @@ def cmd_inventory(args):
 
         n_tool = 0
         n_user = 0
+        n_fail = 0
         wk = week(created)
         weekly[wk]["sessions"] += 1
         weekly[wk]["msgs"] += len(msgs)
@@ -153,6 +154,8 @@ def cmd_inventory(args):
                 n_tool += 1
                 tools[name] += 1
                 weekly[wk]["tool_calls"] += 1
+                if _status == 3:
+                    n_fail += 1
                 if name in ("write", "edit"):
                     path = targs.get("file_path") or targs.get("path")
                     if path:
@@ -175,6 +178,7 @@ def cmd_inventory(args):
                 "messages": len(msgs),
                 "user_messages": n_user,
                 "tool_calls": n_tool,
+                "failed": n_fail,
                 "files_written": len(
                     {
                         (a.get("file_path") or a.get("path"))
@@ -216,7 +220,9 @@ def cmd_inventory(args):
         print(f"  {n:>5}  {name}")
 
     if args.json:
+        distinct_files = {f for p in projects.values() for f in p["files"]}
         out = {
+            "distinct_files_written": len(distinct_files),
             "projects": {
                 ws: {
                     "sessions": p["sessions"],
@@ -248,15 +254,20 @@ def classify(tool, status, result):
     """Map a failed tool call to a human-readable reason.
 
     The harness stores the failure reason in ``details.execution`` for shell
-    commands and in the message text for the file tools.
+    commands and in the message text for the file tools. The capability marker
+    is matched as a phrase, not as a bare token: a command whose output happens
+    to mention the token is not a capability failure.
     """
     details = result.get("details") or {}
     execution = details.get("execution") or {}
     text = " ".join(
         c.get("text", "") for c in (result.get("content") or []) if isinstance(c, dict)
     )
+    no_permission = "cannot prompt for permission" in text
 
     if tool == "bash":
+        if no_permission:
+            return "no pudo pedir permiso (bash)"
         if execution.get("reason") == "exited":
             return f"exit code != 0 (exitCode={execution.get('exitCode')})"
         if execution.get("reason") == "timeout":
@@ -273,10 +284,14 @@ def classify(tool, status, result):
             return "archivo cambio desde la lectura"
         return "edit: otro"
     if tool == "read":
+        if no_permission:
+            return "no pudo pedir permiso (read)"
         return "read: archivo no encontrado o ilegible"
     if tool == "grep":
         return "grep: sin coincidencias o error"
     if tool == "web_fetch":
+        if no_permission:
+            return "no pudo pedir permiso (web_fetch)"
         return "web_fetch: fallo de red/HTTP"
     if tool == "write":
         return "write: fallo de escritura"

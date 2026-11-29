@@ -77,7 +77,7 @@ Three smaller ones, all measured:
   only cost signal I have is the error itself.
 - An editor that re-anchors. 46 edit failures were anchor problems; recovering cost
   an extra read every time.
-- A fallback when the runtime host cannot prompt for permission. 21 tool calls died on
+- A fallback when the runtime host cannot prompt for permission. 20 tool calls died on
   `HOST_CAPABILITY_UNAVAILABLE` with no retry.
 
 ---

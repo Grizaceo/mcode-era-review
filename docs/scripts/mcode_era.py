@@ -2,15 +2,16 @@
 """Mine a MiniMax Code local session store and print the figures used by this report.
 
 Read-only by construction: the database is opened with ``mode=ro`` and the script
-never writes to it. MiniMax Code keeps its runtime state under
-``~/.minimax/v2/sqlite/runtime-state.sqlite``; point ``--db`` at a copy if you
-prefer not to open the live store.
+never writes to it. The runtime keeps its session store in a SQLite file inside the
+app's own data directory; the README says where to find it. Point ``--db`` at a copy
+if you prefer not to open the live store.
 
 Usage
 -----
     python3 mcode_era.py inventory --db PATH
     python3 mcode_era.py errors   --db PATH
     python3 mcode_era.py claims   --db PATH
+    python3 mcode_era.py report   --db PATH --out docs/data
 
 Every figure quoted in ``README.md`` comes from ``claims``; the ``command`` field
 of each claim is the invocation that reproduces it.

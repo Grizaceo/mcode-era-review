@@ -205,13 +205,33 @@ itch.io (315 tool calls). Evaluación de fit de `citation-nexus` con BuildHybrid
 
 ### 5.1 Lo que hice por fuera de MiniMax Code
 
-> **Pendiente de completar por Cristóbal.** Esta sección está reservada para el trabajo
-> que hice en código sin MiniMax Code, que no aparece en el almacén de sesiones y por
-> tanto no está en ninguna cifra de este informe. Conviene añadirlo con la misma
-> estructura para que el inventario de entregables no se lea como una foto recortada del
-> trabajo: proyecto, qué es, en qué lenguaje o stack, y en qué periodo.
+> **Atribución:** esta sección y el documento enlazado fueron compilados por Hermes, no por
+> MiniMax Code. No forman parte del almacén de sesiones de mcode.
 
-<!-- TODO(cristobal): completar esta seccion con el trabajo hecho por fuera de mcode -->
+El complemento reproducible está en [`docs/TRABAJO_FUERA_DE_MCODE.md`](TRABAJO_FUERA_DE_MCODE.md),
+con su JSON agregado y su script en `docs/data/outside_mcode.json` y
+`docs/scripts/outside_mcode.py`. Usa la misma ventana cerrada del informe: 27-sep-2026 00:00
+a 29-nov-2026 00:07, hora de Chile.
+
+En esa ventana, además de las 55 sesiones y 7.600 tool calls de mcode, se midieron **230 sesiones
+y 32.261 tool calls** en otros arneses: Hermes GUI (55 raíces, 5.485 calls), Claude Code (95,
+13.426), OpenCode (47, 6.834) y Cursor (33, 6.516). Con esa misma métrica, mcode concentra el
+**19,1 %** del trabajo instrumentado y los otros arneses el **80,9 %**. Si se añade Devin en su
+subperiodo auditado —315 sesiones y 85.103 calls, 13-oct a 13-nov, citado desde
+`devin-max-review`—, mcode queda en **6,1 %** y Devin en **68,1 %**; esa segunda vista mezcla 63
+días con 31 y se informa solo para dimensionar.
+
+El complemento también cruza **1.760 commits únicos** en 44 repos locales, **29 repos creados**
+en GitHub (16 públicos, 13 privados), **37 con push** y **144 PRs propios**, de los cuales 130
+están mergeados y 5 son aportes externos. No se publican porcentajes de autoría humana o de IA:
+Git no permite sostenerlos. Se declaran los huecos: Hermes solo cubre su cohorte GUI; Claude y
+Cursor se fijan al corte auditado del 28-nov porque sus transcripts rotan; Devin tiene un
+subperiodo más corto; y la foto preliminar de GitHub no coincide con la consulta live del
+30-nov, diferencia que el documento deja explícita en vez de forzar.
+
+La sección no pretende sumar “horas” ni “líneas”: su unidad es el tool call. El detalle por
+proyecto, la cronología semanal, los entregables y las limitaciones están en el documento
+enlazado.
 
 ---
 

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuera de MiniMax Code · Complemento del informe</title>
+<style>
+  :root{
+    --ink:#1c1a17; --paper:#f4efe5; --card:#fbf8f1; --muted:#6d665c;
+    --line:#d8cfbf; --accent:#c34e2b; --accent-soft:#e9c4b4;
+    --blue:#264f73; --green:#4d6b4f; --gold:#b4862b;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;
+       background-image:linear-gradient(rgba(28,26,23,.025) 1px,transparent 1px);background-size:100% 28px}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  header{padding:54px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font:700 11px/1.2 var(--sans);letter-spacing:.19em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+  h1{font:400 clamp(46px,7vw,96px)/.94 var(--serif);letter-spacing:-.045em;margin:0 0 16px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .dek{font:400 clamp(18px,2.2vw,25px)/1.35 var(--serif);max-width:850px;margin:0;color:#38332c}
+  .meta{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:26px;font:12px/1.4 var(--mono);color:var(--muted)}
+  .meta b{color:var(--ink)}
+  nav{position:sticky;top:0;z-index:5;background:rgba(244,239,229,.94);backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:18px;overflow:auto;padding-top:12px;padding-bottom:12px;font:700 11px/1 var(--sans);
+           letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+  nav a{color:var(--muted);text-decoration:none} nav a:hover{color:var(--accent)}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start;margin-bottom:24px}
+  .num{font:700 12px/1 var(--mono);color:var(--accent);padding-top:8px}
+  h2{font:400 clamp(30px,4vw,48px)/1.02 var(--serif);letter-spacing:-.03em;margin:0}
+  h3{font:700 13px/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:28px 0 10px}
+  p{max-width:820px;margin:0 0 14px}
+  .lead{font:400 20px/1.45 var(--serif);color:#38332c}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);padding:20px;position:relative}
+  .card.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .card.ink .label,.card.ink .small{color:#bdb3a3}
+  .label{font:700 10px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .big{font:400 38px/1 var(--serif);letter-spacing:-.035em;margin:0}
+  .big small{font:400 15px/1 var(--sans);letter-spacing:0;color:var(--muted)}
+  .small{font-size:12px;color:var(--muted);margin:8px 0 0}
+  .kpi{grid-column:span 3}.kpi.wide{grid-column:span 4}
+  .callout{border-left:4px solid var(--accent);background:#f0dfd5;padding:20px 22px;margin:24px 0}
+  .callout strong{font-family:var(--serif);font-size:21px;font-weight:400}
+  .callout p{margin:6px 0 0;max-width:900px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0 8px}
+  .bar-row{display:grid;grid-template-columns:136px 1fr 68px;gap:10px;align-items:center;margin:10px 0;
+           font:13px/1.2 var(--sans)}
+  .bar-track{height:17px;background:#e4dccd;overflow:hidden}
+  .bar-fill{height:100%;background:var(--blue)}
+  .bar-row:nth-child(2) .bar-fill{background:var(--accent)}
+  .bar-row:nth-child(3) .bar-fill{background:var(--gold)}
+  .bar-row:nth-child(4) .bar-fill{background:var(--green)}
+  .bar-row:nth-child(5) .bar-fill{background:#7a5d7c}
+  .bar-val{font:700 12px/1 var(--mono);text-align:right}
+  .bar-row .name{color:#37322b}
+  .note{font:12px/1.5 var(--sans);color:var(--muted);max-width:850px}
+  .scroll{overflow:auto;border:1px solid var(--line);background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:12.5px;line-height:1.35}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:700 10px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+     background:#ece5d8;position:sticky;top:0}
+  td.n,th.n{text-align:right;font-family:var(--mono);font-size:11.5px}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:1px 7px;font:700 10px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .pill.pub{color:var(--green)} .pill.priv{color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  ul{margin:8px 0 16px;padding-left:20px;max-width:780px} li{margin:7px 0}
+  .check li::marker{content:"✓  ";color:var(--green);font-weight:700}
+  .cross li::marker{content:"×  ";color:var(--accent);font-weight:700}
+  code{font:12px/1.4 var(--mono);background:#e8dfd0;padding:1px 5px}
+  pre{background:var(--ink);color:#eee7db;padding:18px;overflow:auto;font:12px/1.65 var(--mono)}
+  footer{padding:38px 0 55px;color:var(--muted);font-size:12px}
+  .links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px}
+  .links a{font-weight:700}
+  @media (max-width:840px){
+    .kpi,.kpi.wide{grid-column:span 6}.split,.two{grid-template-columns:1fr}
+    .sec-head{grid-template-columns:38px 1fr;gap:10px}.wrap{padding:0 18px}
+    .bar-row{grid-template-columns:110px 1fr 58px}
+  }
+  @media (max-width:520px){.kpi,.kpi.wide{grid-column:span 12}h1{font-size:46px}}
+  @media print{nav{display:none}body{background:#fff}.card{break-inside:avoid}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Complemento · Informe de la era MiniMax Code</p>
+    <h1>Fuera de <em>MiniMax Code</em></h1>
+    <p class="dek">La parte del trabajo de nueve semanas que no aparece en el almacén de sesiones de mcode: Devin, Hermes, Claude Code, OpenCode, Cursor, Git y GitHub. Con la misma ventana, las mismas fuentes y los huecos a la vista.</p>
+    <div class="meta">
+      <span><b>Ventana</b> 27 sep → 29 nov 2026</span>
+      <span><b>Corte</b> 30 nov 2026</span>
+      <span><b>Unidad</b> tool call, no “horas”</span>
+      <span><b>Estado</b> borrador verificable</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#cifras">Cifras</a><a href="#reparto">Reparto</a><a href="#proyectos">Proyectos</a>
+  <a href="#semanas">Semanas</a><a href="#entregables">Entregables</a><a href="#honesto">Lo honesto</a>
+  <a href="#limites">Límites</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="cifras">
+  <div class="sec-head"><div class="num">01</div><div><h2>Cifras clave</h2></div></div>
+  <div class="grid">
+    <div class="card ink kpi"><div class="label">mcode · ventana completa</div><p class="big">7.600</p><p class="small">tool calls · 55 sesiones · 491 archivos</p></div>
+    <div class="card kpi"><div class="label">Otros arneses medidos</div><p class="big">32.261</p><p class="small">230 sesiones · 4 harnesses</p></div>
+    <div class="card kpi"><div class="label">Total sin Devin</div><p class="big">39.861</p><p class="small">285 sesiones · 63 días</p></div>
+    <div class="card kpi"><div class="label">Devin · subperiodo</div><p class="big">85.103</p><p class="small">315 sesiones · 13 oct → 13 nov</p></div>
+  </div>
+  <div class="callout">
+    <strong>19,1 %</strong> del trabajo instrumentado de la ventana completa pasó por MiniMax Code.
+    El <strong>80,9 %</strong> pasó por los otros arneses. Si se añade Devin en su subperiodo, mcode
+    queda en <strong>6,1 %</strong>.
+    <p>No es una medida de productividad ni de calidad: es el reparto de llamadas a herramientas registradas. Un <code>read</code> pequeño y una edición compleja cuentan igual.</p>
+  </div>
+</section>
+
+<section id="reparto">
+  <div class="sec-head"><div class="num">02</div><div><h2>Reparto por harness</h2></div></div>
+  <p class="lead">Claude Code lidera por volumen; mcode es segundo; Cursor y OpenCode se reparten la mitad restante. Hermes queda cuarto pese a tener las mismas 55 raíces que mcode, porque sus sesiones son más cortas.</p>
+  <div class="split">
+    <div>
+      <h3>Tool calls · ventana completa</h3>
+      <div class="bar-row"><span class="name">Claude Code</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">13.426</span></div>
+      <div class="bar-row"><span class="name">MiniMax Code</span><div class="bar-track"><div class="bar-fill" style="width:56.6%"></div></div><span class="bar-val">7.600</span></div>
+      <div class="bar-row"><span class="name">OpenCode</span><div class="bar-track"><div class="bar-fill" style="width:50.9%"></div></div><span class="bar-val">6.834</span></div>
+      <div class="bar-row"><span class="name">Cursor</span><div class="bar-track"><div class="bar-fill" style="width:48.5%"></div></div><span class="bar-val">6.516</span></div>
+      <div class="bar-row"><span class="name">Hermes GUI</span><div class="bar-track"><div class="bar-fill" style="width:40.8%"></div></div><span class="bar-val">5.485</span></div>
+      <p class="note">Barras relativas a Claude Code. Total: 39.861 tool calls. Hermes = solo cohorte GUI; no incluye CLI, Telegram, cron ni subagentes.</p>
+    </div>
+    <div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Arnés</th><th class="n">Sesiones</th><th class="n">Calls</th><th class="n">%</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code</td><td class="n">95</td><td class="n">13.426</td><td class="n">33,7 %</td></tr>
+            <tr><td>MiniMax Code</td><td class="n">55</td><td class="n">7.600</td><td class="n">19,1 %</td></tr>
+            <tr><td>OpenCode</td><td class="n">47</td><td class="n">6.834</td><td class="n">17,1 %</td></tr>
+            <tr><td>Cursor</td><td class="n">33</td><td class="n">6.516</td><td class="n">16,3 %</td></tr>
+            <tr><td>Hermes GUI</td><td class="n">55 raíces</td><td class="n">5.485</td><td class="n">13,8 %</td></tr>
+            <tr><td><b>Total</b></td><td class="n"><b>285</b></td><td class="n"><b>39.861</b></td><td class="n"><b>100 %</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Los porcentajes suman 100,1 % por redondeo. Devin no entra en esta tabla: su cobertura comprende 31 días, no 63.</p>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:22px">
+    <table>
+      <thead><tr><th>Arnés</th><th>Medida de escritura</th><th class="n">Valor</th><th>Fuente</th></tr></thead>
+      <tbody>
+        <tr><td>mcode</td><td>archivos distintos escritos</td><td class="n">491</td><td><code>mcode_sesiones.json</code></td></tr>
+        <tr><td>Devin</td><td>archivos tocados, subperiodo</td><td class="n">3.372</td><td><code>devin-max-review</code></td></tr>
+        <tr><td>Hermes GUI</td><td><code>write_file</code> + <code>patch</code></td><td class="n">817</td><td><code>state.db</code> RO</td></tr>
+        <tr><td>Claude Code</td><td>bloques <code>Write</code> + <code>Edit</code></td><td class="n">1.330</td><td>corte 28-nov</td></tr>
+        <tr><td>OpenCode</td><td>escrituras con ruta</td><td class="n">1.123</td><td><code>opencode.db</code> RO</td></tr>
+        <tr><td>Cursor</td><td>escrituras con ruta</td><td class="n">1.114</td><td>corte 28-nov</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">No se suman: mcode y Devin cuentan archivos; los demás cuentan llamadas de escritura. Un total único sería una comparación falsa.</p>
+</section>
+
+<section id="proyectos">
+  <div class="sec-head"><div class="num">03</div><div><h2>Dónde se concentró el trabajo</h2></div></div>
+  <div class="two">
+    <div>
+      <h3>mcode · top 8 por tool calls</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Proyecto</th><th class="n">Calls</th><th class="n">Sesiones</th></tr></thead>
+          <tbody>
+            <tr><td>vispera</td><td class="n">1.303</td><td class="n">5</td></tr>
+            <tr><td>repociv</td><td class="n">673</td><td class="n">4</td></tr>
+            <tr><td>Projects/lastlight</td><td class="n">658</td><td class="n">3</td></tr>
+            <tr><td>neural-creature-arena</td><td class="n">654</td><td class="n">3</td></tr>
+            <tr><td>graphium</td><td class="n">582</td><td class="n">1</td></tr>
+            <tr><td>(home, sin proyecto)</td><td class="n">501</td><td class="n">5</td></tr>
+            <tr><td>mesa-de-rol</td><td class="n">481</td><td class="n">2</td></tr>
+            <tr><td>colonAI</td><td class="n">475</td><td class="n">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Estos ocho suman 5.327 calls: 70 % del volumen de mcode. Los 28 directorios completos están en el informe.</p>
+    </div>
+    <div>
+      <h3>Git local · top 6 por commits</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Repositorio</th><th class="n">Commits</th><th class="n">Autores</th></tr></thead>
+          <tbody>
+            <tr><td>repociv</td><td class="n">289</td><td class="n">5</td></tr>
+            <tr><td>colonAI</td><td class="n">277</td><td class="n">2</td></tr>
+            <tr><td>teeworlds-rs</td><td class="n">187</td><td class="n">2</td></tr>
+            <tr><td>wow-forever</td><td class="n">179</td><td class="n">2</td></tr>
+            <tr><td>neural-brood-rts</td><td class="n">132</td><td class="n">1</td></tr>
+            <tr><td>adw-canvas</td><td class="n">72</td><td class="n">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Conteos por directorio; pueden solaparse clones. El total global deduplica por hash: 1.760 commits únicos en 44 repos con actividad. Incluye ramas y forks, no solo autoría de Cristóbal.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>RepoCiv, colonAI, teeworlds-rs y Wow Forever</strong> son los proyectos con más continuidad entre Git y Devin. mcode, en cambio, se concentró en vispera, RepoCiv, lastlight, neural-creature-arena y Graphium.
+  </div>
+</section>
+
+<section id="semanas">
+  <div class="sec-head"><div class="num">04</div><div><h2>Nueve semanas, varios arneses</h2></div></div>
+  <p class="lead">W39–W41 son mcode casi puro. W43–W44 son el pico de Cursor. W46–W48 son el pico de Claude Code. mcode nunca desaparece: su suelo semanal son 211 calls y su techo 1.336.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Semana</th><th class="n">mcode</th><th class="n">Hermes</th><th class="n">Claude</th><th class="n">OpenCode</th><th class="n">Cursor</th><th class="n">Total</th><th class="n">mcode %</th></tr></thead>
+      <tbody>
+        <tr><td>2026-W39</td><td class="n">853</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">853</td><td class="n">100,0 %</td></tr>
+        <tr><td>2026-W40</td><td class="n">587</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">587</td><td class="n">100,0 %</td></tr>
+        <tr><td>2026-W41</td><td class="n">211</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">211</td><td class="n">100,0 %</td></tr>
+        <tr><td>2026-W42</td><td class="n">411</td><td class="n">0</td><td class="n">0</td><td class="n">2.124</td><td class="n">0</td><td class="n">2.535</td><td class="n">16,2 %</td></tr>
+        <tr><td>2026-W43</td><td class="n">956</td><td class="n">798</td><td class="n">0</td><td class="n">2.363</td><td class="n">3.841</td><td class="n">7.958</td><td class="n">12,0 %</td></tr>
+        <tr><td>2026-W44</td><td class="n">1.336</td><td class="n">358</td><td class="n">1.594</td><td class="n">158</td><td class="n">2.675</td><td class="n">6.121</td><td class="n">21,8 %</td></tr>
+        <tr><td>2026-W45</td><td class="n">476</td><td class="n">0</td><td class="n">2.610</td><td class="n">124</td><td class="n">0</td><td class="n">3.210</td><td class="n">14,8 %</td></tr>
+        <tr><td>2026-W46</td><td class="n">874</td><td class="n">201</td><td class="n">4.317</td><td class="n">310</td><td class="n">0</td><td class="n">5.702</td><td class="n">15,3 %</td></tr>
+        <tr><td>2026-W47</td><td class="n">921</td><td class="n">4.014</td><td class="n">2.085</td><td class="n">1.306</td><td class="n">0</td><td class="n">8.326</td><td class="n">11,1 %</td></tr>
+        <tr><td>2026-W48</td><td class="n">975</td><td class="n">114</td><td class="n">2.820</td><td class="n">449</td><td class="n">0</td><td class="n">4.358</td><td class="n">22,4 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Solo tool calls de los cinco arneses con ventana completa. Devin aparece fuera de esta tabla: 60/35/90/63/67 sesiones en W42–W46, sin calls semanales auditados. Las semanas sin dato no son “cero uso”: son fuentes sin actividad registrada en la ventana.</p>
+</section>
+
+<section id="entregables">
+  <div class="sec-head"><div class="num">05</div><div><h2>Entregables y superficie</h2></div></div>
+  <div class="grid">
+    <div class="card kpi"><div class="label">GitHub · creados</div><p class="big">29</p><p class="small">16 públicos · 13 privados</p></div>
+    <div class="card kpi"><div class="label">Con push verificado</div><p class="big">37</p><p class="small">15 públicos · 22 privados</p></div>
+    <div class="card kpi"><div class="label">PRs propios</div><p class="big">144</p><p class="small">130 mergeados · 12 abiertos · 2 cerrados</p></div>
+    <div class="card kpi"><div class="label">Aportes externos</div><p class="big">5</p><p class="small">4 a hermes-agent · 1 a ask-cli</p></div>
+  </div>
+  <div class="scroll" style="margin-top:22px">
+    <table>
+      <thead><tr><th>Proyecto</th><th>Qué es</th><th>Stack</th><th>Visibilidad</th></tr></thead>
+      <tbody>
+        <tr><td>Diké</td><td>Verificación de citas normativas chilenas con commitment Ed25519</td><td>Python</td><td><span class="pill pub">Público</span></td></tr>
+        <tr><td>Diké Desk / Shield</td><td>Agente legal inline y memoria cross-session del stack Diké</td><td>TypeScript</td><td><span class="pill pub">Público</span></td></tr>
+        <tr><td>RepoCiv</td><td>Dashboard hex de workspaces de agentes</td><td>TypeScript + Python</td><td><span class="pill pub">Público</span></td></tr>
+        <tr><td>Graphium</td><td>Motor CSR en Rust y visor 3D WebGL2</td><td>Rust + WebGL2</td><td><span class="pill priv">Privado</span></td></tr>
+        <tr><td>VÍSPERA</td><td>Tácticas isométricas por turnos, enteras en el navegador</td><td>Web/JS, sin build</td><td><span class="pill priv">Privado</span></td></tr>
+        <tr><td>CARCOSA</td><td>Juego de mesa de Juan Páez y Cristóbal Muñoz; build en itch.io</td><td>Python</td><td><span class="pill pub">Público</span></td></tr>
+        <tr><td>Mesa de rol</td><td>Motor d20, estado persistente, visor web y CLI/MCP</td><td>Python</td><td><span class="pill pub">Público</span></td></tr>
+        <tr><td>ColonAI</td><td>Simulación de colonias con núcleo Rust y visor web</td><td>Rust + TypeScript</td><td><span class="pill priv">Privado</span></td></tr>
+        <tr><td>Teeworlds-rs</td><td>Cliente WASM y servidor autoritativo estilo Teeworlds</td><td>Rust/WASM</td><td><span class="pill priv">Privado + espejo</span></td></tr>
+        <tr><td>Orc-hold</td><td>Tower defense 3P/1P con simulación determinista y Three.js</td><td>TypeScript/Three.js</td><td><span class="pill priv">Privado</span></td></tr>
+        <tr><td>Lastlight</td><td>Juego con Director de IA y loop de simulación</td><td>TypeScript/Node</td><td><span class="pill priv">Privado/local</span></td></tr>
+        <tr><td>Wow Forever</td><td>Guía offline y plugin para Hermes Agent</td><td>JavaScript</td><td><span class="pill pub">Público</span></td></tr>
+        <tr><td>Citation Nexus</td><td>Extensión Chrome MV3 y puente de agente para citas</td><td>TypeScript</td><td><span class="pill pub">Público</span></td></tr>
+        <tr><td>Promptlint</td><td>Linter estático de seguridad para prompts</td><td>Rust</td><td><span class="pill priv">Privado</span></td></tr>
+        <tr><td>KISS Discovery Engine</td><td>Exploración de soluciones en microVMs con evidencia verificable</td><td>Python</td><td><span class="pill pub">Público</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">“Actividad sep–nov 2026” en el informe completo. La tabla no certifica producto terminado: certifica código, documentación o artefacto en la ventana. Los 29 repos creados no equivalen a 29 productos.</p>
+  <div class="callout">
+    <strong>La superficie no es el esfuerzo.</strong> 48 repos tocados y 130 PRs mergeados miden publicación y actividad de ramas; no miden horas, dificultad ni valor. El informe completo lista cada proyecto con periodo y visibilidad.
+  </div>
+</section>
+
+<section id="honesto">
+  <div class="sec-head"><div class="num">06</div><div><h2>El reparto honesto</h2></div></div>
+  <div class="two">
+    <div>
+      <h3>Lo que sí se puede decir</h3>
+      <ul class="check">
+        <li>mcode: <b>19,1 %</b> de los tool calls de la ventana completa; <b>6,1 %</b> si se incluye Devin en su subperiodo.</li>
+        <li>Otros arneses: <b>80,9 %</b> de los calls de la ventana completa.</li>
+        <li>1.760 commits únicos; 75 con trailer <code>Assisted-by</code> explícito.</li>
+        <li>160 commits con identidad de agente o bot: Cobalt 73, DAVI 38, Devin 23, Copilot 21, dependabot 4, lexo-alpha 1.</li>
+        <li>El humano fijó alcance, visibilidad, límites legales y decisión final de merge.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Lo que no se puede decir</h3>
+      <ul class="cross">
+        <li>Que el 19,1 % sea “el aporte real” de mcode: es volumen de llamadas, no dificultad ni calidad.</li>
+        <li>Que el 80,9 % sea todo de otros agentes: incluye trabajo manual, revisión y decisiones humanas.</li>
+        <li>Qué porcentaje de líneas escribió la IA: el trailer es voluntario y no cubre todo el trabajo asistido.</li>
+        <li>Que un commit firmado por una persona sea 100 % humano: puede contener código de agente sin trailer.</li>
+        <li>Que las semanas sin otro arnés sean semanas sin trabajo: son semanas sin fuente atribuible.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>La cifra incómoda, sin maquillaje:</strong> en la ventana completa MiniMax Code no fue el arnés dominante. Fue el segundo por calls y el primero en las tres primeras semanas, cuando los demás no tenían registro. El valor del informe no está en que mcode gane: está en que el reparto sea verificable.
+  </div>
+</section>
+
+<section id="limites">
+  <div class="sec-head"><div class="num">07</div><div><h2>Límites y correcciones</h2></div></div>
+  <div class="two">
+    <div>
+      <h3>Huecos declarados</h3>
+      <ul>
+        <li><b>Hermes:</b> solo cohorte GUI (55 raíces, 161 filas, 5.485 calls). CLI, desktop, Telegram, cron y subagentes quedan fuera.</li>
+        <li><b>Claude y Cursor:</b> cifras fijadas al corte del 28-nov. Los transcripts rotan y W44 de Claude ya no está en disco.</li>
+        <li><b>Devin:</b> 31 días, no 63. Sus 85.103 calls no se reparten por semana en el informe auditado.</li>
+        <li><b>Atribución por proyecto:</b> Hermes, Claude y Cursor no guardan un <code>cwd</code> fiable por cada tool call.</li>
+        <li><b>Antigravity/Gemini:</b> la base local solo muestra actividad del 26-sep, fuera de la ventana. “No atribuible” no es “cero uso”.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Correcciones que quedaron escritas</h3>
+      <ul>
+        <li>Claude: W44 no es reconstruible en vivo; se publica el corte auditado y el parser vivo solo verifica W45–W48.</li>
+        <li>Cursor: de 37 sesiones/501 calls esperados a 33/6.516/1.114 reales.</li>
+        <li>mcode: 268 es la suma de herramientas fallidas, no sesiones en estado <code>error</code>.</li>
+        <li>GitHub: 78 repos y 82/42/20 PRs preliminares no se reproducen con la consulta live del 30-nov. Se publica 48 repos tocados y 130/12/2 PRs, y se declara la diferencia.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="fuentes">
+  <div class="sec-head"><div class="num">08</div><div><h2>Fuentes y reproducción</h2></div></div>
+  <p class="lead">Todo número de esta página tiene un archivo o un comando detrás. El JSON es agregado: no contiene prompts, correos, tokens, transcripciones ni rutas personales.</p>
+  <div class="grid">
+    <div class="card wide" style="grid-column:span 6"><div class="label">Datos</div><p><a href="../../data/outside_mcode.json"><code>docs/data/outside_mcode.json</code></a></p><p class="small">Validación, métricas por harness, semanas, proyectos, Git y GitHub. <code>validation.ok: true</code>.</p></div>
+    <div class="card wide" style="grid-column:span 6"><div class="label">Script</div><p><a href="../../scripts/outside_mcode.py"><code>docs/scripts/outside_mcode.py</code></a></p><p class="small">Minero reejecutable. SQLite en solo lectura; GitHub con <code>gh</code> autenticado.</p></div>
+  </div>
+  <pre>python3 docs/scripts/outside_mcode.py \
+  --output docs/data/outside_mcode.json</pre>
+  <p class="note">El informe completo, con las 8 secciones y el anexo de límites, está en <a href="../../TRABAJO_FUERA_DE_MCODE.md"><code>docs/TRABAJO_FUERA_DE_MCODE.md</code></a>. La sección 5.1 del informe mcode enlaza a ese documento. Las cifras de mcode no se tocan: 55 sesiones, 7.600 calls, 491 archivos, 268 herramientas fallidas, 18 sesiones de cuota.</p>
+  <div class="callout">
+    <strong>Regla de lectura:</strong> esto no es una estimación de esfuerzo. Es un inventario de actividad instrumentada. La conclusión útil para MiniMax es el reparto, no el ranking.
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Complemento de <b>“Nueve semanas dentro de MiniMax Code”</b>. Ventana cerrada 27-sep-2026 → 29-nov-2026, hora de Chile. Corte de datos: 30-nov-2026.</p>
+  <div class="links">
+    <a href="../../TRABAJO_FUERA_DE_MCODE.md">Informe completo</a>
+    <a href="../../data/outside_mcode.json">JSON agregado</a>
+    <a href="../../scripts/outside_mcode.py">Script de minería</a>
+    <a href="https://github.com/Grizaceo/mcode-era-review">Repositorio</a>
+  </div>
+  <p style="margin-top:18px">Atribución: sección y documento compilados por Hermes, no por MiniMax Code. Las cifras de Devin se citan desde <code>devin-max-review</code>.</p>
+</div></footer>
+</body>
+</html>

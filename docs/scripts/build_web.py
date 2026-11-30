@@ -468,13 +468,14 @@ def main():
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(html)
-    for asset in ("style.css", "app.js"):
+    for asset in ("style.css", "app.js", "fuera-de-mcode.html"):
         shutil.copyfile(os.path.join(WEB, asset), os.path.join(out, asset))
 
     print(f"sitio escrito en {out}")
     print(f"  index.html  {os.path.getsize(os.path.join(out, 'index.html'))} bytes")
     print(f"  style.css   {os.path.getsize(os.path.join(out, 'style.css'))} bytes")
     print(f"  app.js      {os.path.getsize(os.path.join(out, 'app.js'))} bytes")
+    print(f"  fuera-de-mcode.html {os.path.getsize(os.path.join(out, 'fuera-de-mcode.html'))} bytes")
 
 
 if __name__ == "__main__":

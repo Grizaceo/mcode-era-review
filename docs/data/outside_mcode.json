@@ -1,0 +1,1705 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T14:37:20-03:00",
+  "window": {
+    "start": "2026-09-27T00:00:00-03:00",
+    "end_exclusive": "2026-11-29T00:07:00-03:00",
+    "timezone": "UTC-03:00"
+  },
+  "method_notes": [
+    "mcode y Devin se leen de sus informes auditados; no se vuelven a minar.",
+    "Hermes es la cohorte GUI: raíces con source=gui y sus continuaciones.",
+    "Claude Code incluye sesiones humanas top-level; excluye SDK y subagentes.",
+    "OpenCode usa sólo sesiones raíz y deduplica tool calls por id.",
+    "Cursor cuenta Write, StrReplace y CreatePlan; no 'todas las rutas'.",
+    "GitHub se consulta live al generar; 'push' usa la actividad push de cada repo.",
+    "Git local deduplica commits por SHA entre repositorios."
+  ],
+  "harnesses": {
+    "mcode": {
+      "source": "docs/data/mcode_sesiones.json",
+      "sessions": 55,
+      "tool_calls": 7600,
+      "distinct_files_written": 491,
+      "error_sessions": 16,
+      "tool_errors": 268,
+      "quota_error_sessions": 18,
+      "project_dirs": 28,
+      "projects": [
+        {
+          "project": "vistera",
+          "sessions": 5,
+          "tool_calls": 1303,
+          "files_written": 55
+        },
+        {
+          "project": "repociv",
+          "sessions": 4,
+          "tool_calls": 673,
+          "files_written": 54
+        },
+        {
+          "project": "Projects/lastlight",
+          "sessions": 3,
+          "tool_calls": 658,
+          "files_written": 40
+        },
+        {
+          "project": "neural-creature-arena",
+          "sessions": 3,
+          "tool_calls": 654,
+          "files_written": 40
+        },
+        {
+          "project": "graphium",
+          "sessions": 1,
+          "tool_calls": 582,
+          "files_written": 27
+        },
+        {
+          "project": "(home, sin proyecto)",
+          "sessions": 5,
+          "tool_calls": 501,
+          "files_written": 23
+        },
+        {
+          "project": "mesa-de-rol",
+          "sessions": 2,
+          "tool_calls": 481,
+          "files_written": 34
+        },
+        {
+          "project": "colonAI",
+          "sessions": 2,
+          "tool_calls": 475,
+          "files_written": 26
+        },
+        {
+          "project": "ACTIVE",
+          "sessions": 4,
+          "tool_calls": 444,
+          "files_written": 73
+        },
+        {
+          "project": "citation-nexus",
+          "sessions": 2,
+          "tool_calls": 363,
+          "files_written": 41
+        },
+        {
+          "project": "CARCOSA",
+          "sessions": 1,
+          "tool_calls": 315,
+          "files_written": 11
+        },
+        {
+          "project": "Projects",
+          "sessions": 1,
+          "tool_calls": 244,
+          "files_written": 10
+        },
+        {
+          "project": "l4d2-repack-audit",
+          "sessions": 1,
+          "tool_calls": 216,
+          "files_written": 10
+        },
+        {
+          "project": "orc-hold",
+          "sessions": 1,
+          "tool_calls": 195,
+          "files_written": 23
+        },
+        {
+          "project": "singevery",
+          "sessions": 1,
+          "tool_calls": 171,
+          "files_written": 16
+        },
+        {
+          "project": "ps4-linux",
+          "sessions": 2,
+          "tool_calls": 82,
+          "files_written": 7
+        },
+        {
+          "project": "wt/wow-tsm-mcode",
+          "sessions": 1,
+          "tool_calls": 78,
+          "files_written": 4
+        },
+        {
+          "project": "wt/wow-p0-ui",
+          "sessions": 1,
+          "tool_calls": 55,
+          "files_written": 5
+        },
+        {
+          "project": "baxter-search",
+          "sessions": 1,
+          "tool_calls": 51,
+          "files_written": 2
+        },
+        {
+          "project": "wt/wow-grafo-mcode",
+          "sessions": 1,
+          "tool_calls": 32,
+          "files_written": 3
+        },
+        {
+          "project": "workspace/repos/SAIR",
+          "sessions": 4,
+          "tool_calls": 19,
+          "files_written": 0
+        },
+        {
+          "project": "hermes-gadget-p71",
+          "sessions": 1,
+          "tool_calls": 8,
+          "files_written": 0
+        },
+        {
+          "project": "formal-math-lab",
+          "sessions": 1,
+          "tool_calls": 0,
+          "files_written": 0
+        },
+        {
+          "project": "workspace",
+          "sessions": 3,
+          "tool_calls": 0,
+          "files_written": 0
+        },
+        {
+          "project": "vitrina",
+          "sessions": 1,
+          "tool_calls": 0,
+          "files_written": 0
+        },
+        {
+          "project": "tmp",
+          "sessions": 1,
+          "tool_calls": 0,
+          "files_written": 0
+        },
+        {
+          "project": "scratch",
+          "sessions": 1,
+          "tool_calls": 0,
+          "files_written": 0
+        },
+        {
+          "project": "wt/wow-grafo",
+          "sessions": 1,
+          "tool_calls": 0,
+          "files_written": 0
+        }
+      ],
+      "repos_touched": 17,
+      "entregables": null,
+      "weekly": {
+        "2026-W39": {
+          "sessions": 5,
+          "tool_calls": 853
+        },
+        "2026-W40": {
+          "sessions": 2,
+          "tool_calls": 587
+        },
+        "2026-W41": {
+          "sessions": 2,
+          "tool_calls": 211
+        },
+        "2026-W42": {
+          "sessions": 8,
+          "tool_calls": 411
+        },
+        "2026-W43": {
+          "sessions": 6,
+          "tool_calls": 956
+        },
+        "2026-W44": {
+          "sessions": 10,
+          "tool_calls": 1336
+        },
+        "2026-W45": {
+          "sessions": 4,
+          "tool_calls": 476
+        },
+        "2026-W46": {
+          "sessions": 3,
+          "tool_calls": 874
+        },
+        "2026-W47": {
+          "sessions": 7,
+          "tool_calls": 921
+        },
+        "2026-W48": {
+          "sessions": 8,
+          "tool_calls": 975
+        }
+      }
+    },
+    "devin": {
+      "source": "devin-max-review (informe hermano auditado)",
+      "sessions": 315,
+      "tool_calls": 85103,
+      "project_dirs": 32,
+      "repos_touched": 24,
+      "entregables": null,
+      "period": "2026-10-13 a 2026-11-13 (subperiodo auditado)",
+      "weekly": {
+        "2026-W39": {
+          "sessions": 0,
+          "tool_calls": null
+        },
+        "2026-W40": {
+          "sessions": 0,
+          "tool_calls": null
+        },
+        "2026-W41": {
+          "sessions": 0,
+          "tool_calls": null
+        },
+        "2026-W42": {
+          "sessions": 60,
+          "tool_calls": null
+        },
+        "2026-W43": {
+          "sessions": 35,
+          "tool_calls": null
+        },
+        "2026-W44": {
+          "sessions": 90,
+          "tool_calls": null
+        },
+        "2026-W45": {
+          "sessions": 63,
+          "tool_calls": null
+        },
+        "2026-W46": {
+          "sessions": 67,
+          "tool_calls": null
+        },
+        "2026-W47": {
+          "sessions": 0,
+          "tool_calls": null
+        },
+        "2026-W48": {
+          "sessions": 0,
+          "tool_calls": null
+        }
+      }
+    },
+    "hermes": {
+      "source": "~/.hermes/state.db (source=gui)",
+      "root_sessions": 55,
+      "session_rows": 161,
+      "tool_calls_events": 1403,
+      "tool_calls_parsed": 5485,
+      "write_calls": 817,
+      "distinct_written_paths": 178,
+      "malformed_tool_call_blobs": 0,
+      "weekly": {
+        "2026-W39": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W40": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W41": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W42": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W43": {
+          "sessions": 15,
+          "tool_calls": 798
+        },
+        "2026-W44": {
+          "sessions": 6,
+          "tool_calls": 358
+        },
+        "2026-W45": {
+          "sessions": 1,
+          "tool_calls": 0
+        },
+        "2026-W46": {
+          "sessions": 4,
+          "tool_calls": 201
+        },
+        "2026-W47": {
+          "sessions": 26,
+          "tool_calls": 4014
+        },
+        "2026-W48": {
+          "sessions": 3,
+          "tool_calls": 114
+        }
+      }
+    },
+    "claude-code": {
+      "source": "~/.claude/projects/*/*.jsonl (auditoría 2026-11-28)",
+      "sessions": 95,
+      "tool_calls": 13426,
+      "write_edit_calls": 1330,
+      "distinct_written_paths": null,
+      "projects": {
+        "(home, sin proyecto)": 46,
+        "vibe-arena": 5,
+        "singevery": 4,
+        "teeworlds-rs": 4,
+        "hermes-dike": 4,
+        "lexo-alpha": 3,
+        "CARCOSA": 3,
+        "dike-desk": 3,
+        ".hermes": 2,
+        "ACTIVE": 2,
+        "weight-space-lab": 1,
+        "Projects/BabelSurvival": 1
+      },
+      "coverage_note": "Cifras fijadas a la auditoría previa; los transcripts de 2026-W44 ya no están en disco por retención de Claude Code. Relectura actual: 79 sesiones, 12179 tool calls, 1098 Write/Edit.",
+      "weekly": {
+        "2026-W39": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W40": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W41": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W42": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W43": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W44": {
+          "sessions": 21,
+          "tool_calls": 1594
+        },
+        "2026-W45": {
+          "sessions": 19,
+          "tool_calls": 2610
+        },
+        "2026-W46": {
+          "sessions": 25,
+          "tool_calls": 4317
+        },
+        "2026-W47": {
+          "sessions": 11,
+          "tool_calls": 2085
+        },
+        "2026-W48": {
+          "sessions": 19,
+          "tool_calls": 2820
+        }
+      }
+    },
+    "opencode": {
+      "source": "~/.local/share/opencode/opencode.db (session_v2 raíz)",
+      "sessions": 47,
+      "tool_calls": 6834,
+      "write_edit_calls": 1123,
+      "distinct_written_paths": 337,
+      "projects": {
+        "colonAI": 7,
+        "workspace/repos/SAIR": 5,
+        "repociv": 4,
+        "wt/wow-tsm-oc": 4,
+        "(home, sin proyecto)": 3,
+        "neural-brood-rts": 3,
+        "ACTIVE": 2,
+        "orc-hold": 2,
+        "mesa-de-rol": 2,
+        "l4d2-repack-audit": 2,
+        "workspace": 2,
+        "tmp": 2
+      },
+      "weekly": {
+        "2026-W39": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W40": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W41": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W42": {
+          "sessions": 14,
+          "tool_calls": 2124
+        },
+        "2026-W43": {
+          "sessions": 10,
+          "tool_calls": 2363
+        },
+        "2026-W44": {
+          "sessions": 5,
+          "tool_calls": 158
+        },
+        "2026-W45": {
+          "sessions": 3,
+          "tool_calls": 124
+        },
+        "2026-W46": {
+          "sessions": 1,
+          "tool_calls": 310
+        },
+        "2026-W47": {
+          "sessions": 8,
+          "tool_calls": 1306
+        },
+        "2026-W48": {
+          "sessions": 6,
+          "tool_calls": 449
+        }
+      }
+    },
+    "cursor": {
+      "source": "~/.cursor/projects/*/agent-transcripts/*/*.jsonl",
+      "sessions": 33,
+      "tool_calls": 6516,
+      "write_edit_calls": 1114,
+      "distinct_written_paths": 282,
+      "write_tools_included": [
+        "Write",
+        "StrReplace",
+        "CreatePlan"
+      ],
+      "projects": {
+        "(home, sin proyecto)": 10,
+        "hermes": 6,
+        "repociv": 5,
+        "Work": 2,
+        "archivo-testigo-agentico": 2,
+        "orc-hold": 2,
+        "citation-nexus": 1,
+        "mesa-de-rol": 1,
+        "open-agent-hackathon-2026": 1,
+        "open-agent-hackathon-2026-dike-shield": 1,
+        "vitrina-workshop-smoke-repo": 1,
+        "local-share-hermes-game-dev-verification-workspace": 1
+      },
+      "weekly": {
+        "2026-W39": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W40": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W41": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W42": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W43": {
+          "sessions": 15,
+          "tool_calls": 3841
+        },
+        "2026-W44": {
+          "sessions": 17,
+          "tool_calls": 2675
+        },
+        "2026-W45": {
+          "sessions": 1,
+          "tool_calls": 0
+        },
+        "2026-W46": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W47": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W48": {
+          "sessions": 0,
+          "tool_calls": 0
+        }
+      }
+    },
+    "antigravity-gemini": {
+      "source": "~/.gemini/antigravity-cli/conversation_summaries.db (sólo fechas)",
+      "sessions": 0,
+      "history_sessions": 5,
+      "tool_calls": 0,
+      "entregables": 5,
+      "last_activity": "2026-09-26T20:42:10-03:00",
+      "note": "Sin actividad dentro de la ventana; sus 5 sesiones históricas son previas y no hay tool calls atribuibles.",
+      "weekly": {
+        "2026-W39": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W40": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W41": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W42": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W43": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W44": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W45": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W46": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W47": {
+          "sessions": 0,
+          "tool_calls": 0
+        },
+        "2026-W48": {
+          "sessions": 0,
+          "tool_calls": 0
+        }
+      }
+    }
+  },
+  "weekly": {
+    "2026-W39": {
+      "mcode": {
+        "sessions": 5,
+        "tool_calls": 853
+      },
+      "devin": {
+        "sessions": 0,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "claude-code": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "opencode": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "cursor": {
+        "sessions": 0,
+        "tool_calls": 0
+      }
+    },
+    "2026-W40": {
+      "mcode": {
+        "sessions": 2,
+        "tool_calls": 587
+      },
+      "devin": {
+        "sessions": 0,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "claude-code": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "opencode": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "cursor": {
+        "sessions": 0,
+        "tool_calls": 0
+      }
+    },
+    "2026-W41": {
+      "mcode": {
+        "sessions": 2,
+        "tool_calls": 211
+      },
+      "devin": {
+        "sessions": 0,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "claude-code": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "opencode": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "cursor": {
+        "sessions": 0,
+        "tool_calls": 0
+      }
+    },
+    "2026-W42": {
+      "mcode": {
+        "sessions": 8,
+        "tool_calls": 411
+      },
+      "devin": {
+        "sessions": 60,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "claude-code": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "opencode": {
+        "sessions": 14,
+        "tool_calls": 2124
+      },
+      "cursor": {
+        "sessions": 0,
+        "tool_calls": 0
+      }
+    },
+    "2026-W43": {
+      "mcode": {
+        "sessions": 6,
+        "tool_calls": 956
+      },
+      "devin": {
+        "sessions": 35,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 15,
+        "tool_calls": 798
+      },
+      "claude-code": {
+        "sessions": 0,
+        "tool_calls": 0
+      },
+      "opencode": {
+        "sessions": 10,
+        "tool_calls": 2363
+      },
+      "cursor": {
+        "sessions": 15,
+        "tool_calls": 3841
+      }
+    },
+    "2026-W44": {
+      "mcode": {
+        "sessions": 10,
+        "tool_calls": 1336
+      },
+      "devin": {
+        "sessions": 90,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 6,
+        "tool_calls": 358
+      },
+      "claude-code": {
+        "sessions": 21,
+        "tool_calls": 1594
+      },
+      "opencode": {
+        "sessions": 5,
+        "tool_calls": 158
+      },
+      "cursor": {
+        "sessions": 17,
+        "tool_calls": 2675
+      }
+    },
+    "2026-W45": {
+      "mcode": {
+        "sessions": 4,
+        "tool_calls": 476
+      },
+      "devin": {
+        "sessions": 63,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 1,
+        "tool_calls": 0
+      },
+      "claude-code": {
+        "sessions": 19,
+        "tool_calls": 2610
+      },
+      "opencode": {
+        "sessions": 3,
+        "tool_calls": 124
+      },
+      "cursor": {
+        "sessions": 1,
+        "tool_calls": 0
+      }
+    },
+    "2026-W46": {
+      "mcode": {
+        "sessions": 3,
+        "tool_calls": 874
+      },
+      "devin": {
+        "sessions": 67,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 4,
+        "tool_calls": 201
+      },
+      "claude-code": {
+        "sessions": 25,
+        "tool_calls": 4317
+      },
+      "opencode": {
+        "sessions": 1,
+        "tool_calls": 310
+      },
+      "cursor": {
+        "sessions": 0,
+        "tool_calls": 0
+      }
+    },
+    "2026-W47": {
+      "mcode": {
+        "sessions": 7,
+        "tool_calls": 921
+      },
+      "devin": {
+        "sessions": 0,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 26,
+        "tool_calls": 4014
+      },
+      "claude-code": {
+        "sessions": 11,
+        "tool_calls": 2085
+      },
+      "opencode": {
+        "sessions": 8,
+        "tool_calls": 1306
+      },
+      "cursor": {
+        "sessions": 0,
+        "tool_calls": 0
+      }
+    },
+    "2026-W48": {
+      "mcode": {
+        "sessions": 8,
+        "tool_calls": 975
+      },
+      "devin": {
+        "sessions": 0,
+        "tool_calls": null
+      },
+      "hermes": {
+        "sessions": 3,
+        "tool_calls": 114
+      },
+      "claude-code": {
+        "sessions": 19,
+        "tool_calls": 2820
+      },
+      "opencode": {
+        "sessions": 6,
+        "tool_calls": 449
+      },
+      "cursor": {
+        "sessions": 0,
+        "tool_calls": 0
+      }
+    }
+  },
+  "git": {
+    "source": "git log --all --no-merges en ACTIVE, Projects y wt",
+    "repos_scanned": 70,
+    "repos_with_commits": 44,
+    "commits_unique": 1760,
+    "authors_unique": 13,
+    "authors": [
+      {
+        "name": "Grizaceo",
+        "commits": 1478
+      },
+      {
+        "name": "cristoe4",
+        "commits": 82
+      },
+      {
+        "name": "Cobalt (agente Grok Bot)",
+        "commits": 67
+      },
+      {
+        "name": "DAVI",
+        "commits": 30
+      },
+      {
+        "name": "Cristobal",
+        "commits": 27
+      },
+      {
+        "name": "Devin",
+        "commits": 23
+      },
+      {
+        "name": "GitHub Copilot",
+        "commits": 21
+      },
+      {
+        "name": "Cristobal Muñoz",
+        "commits": 11
+      },
+      {
+        "name": "DAVI (AI assistant)",
+        "commits": 8
+      },
+      {
+        "name": "Cobalt (agent)",
+        "commits": 6
+      },
+      {
+        "name": "dependabot[bot]",
+        "commits": 4
+      },
+      {
+        "name": "Cristóbal Luis Muñoz Rojas",
+        "commits": 2
+      },
+      {
+        "name": "lexo-alpha",
+        "commits": 1
+      }
+    ],
+    "commits_with_assisted_by": 75,
+    "assisted_by_by_harness": {
+      "claude-code": 36,
+      "devin": 21,
+      "minimax-code": 6,
+      "hermes": 5,
+      "mcode": 4,
+      "opencode": 3
+    },
+    "top_repos": [
+      {
+        "name": "repociv",
+        "commits": 289,
+        "authors": 5
+      },
+      {
+        "name": "colonAI",
+        "commits": 277,
+        "authors": 2
+      },
+      {
+        "name": "teeworlds-rs",
+        "commits": 187,
+        "authors": 2
+      },
+      {
+        "name": "wow-forever",
+        "commits": 179,
+        "authors": 2
+      },
+      {
+        "name": "neural-brood-rts",
+        "commits": 132,
+        "authors": 1
+      },
+      {
+        "name": "adw-canvas",
+        "commits": 72,
+        "authors": 1
+      },
+      {
+        "name": "alexa-agent-voice-bridge",
+        "commits": 71,
+        "authors": 1
+      },
+      {
+        "name": "reencuentro-matching",
+        "commits": 47,
+        "authors": 3
+      },
+      {
+        "name": "reencuentro",
+        "commits": 47,
+        "authors": 3
+      },
+      {
+        "name": "SqueakKitchen",
+        "commits": 47,
+        "authors": 3
+      },
+      {
+        "name": "SqueakKitchen-auditoria",
+        "commits": 47,
+        "authors": 3
+      },
+      {
+        "name": "orc-hold",
+        "commits": 46,
+        "authors": 1
+      },
+      {
+        "name": "lastlight",
+        "commits": 46,
+        "authors": 1
+      },
+      {
+        "name": "BabelSurvival",
+        "commits": 44,
+        "authors": 2
+      },
+      {
+        "name": "mesa-de-rol",
+        "commits": 34,
+        "authors": 1
+      }
+    ],
+    "errors": 0
+  },
+  "github": {
+    "source": "gh live (cuenta Grizaceo), consultado al generar",
+    "account": "Grizaceo",
+    "repos_total_owned": 86,
+    "repos_created": 29,
+    "repos_created_public": 16,
+    "repos_created_private": 13,
+    "repos_with_push": 37,
+    "repos_with_push_public": 15,
+    "repos_with_push_private": 22,
+    "repos_touched": 48,
+    "repos_touched_public": 21,
+    "repos_touched_private": 27,
+    "pull_requests_total": 144,
+    "pull_requests_merged": 130,
+    "pull_requests_open": 12,
+    "pull_requests_closed": 2,
+    "pull_requests_draft": 0,
+    "external_prs": [
+      "NousResearch/hermes-agent#142911",
+      "NousResearch/hermes-agent#150360",
+      "NousResearch/hermes-agent#152965",
+      "NousResearch/hermes-agent#159797",
+      "alexa/ask-cli#513"
+    ],
+    "external_pr_count": 5,
+    "repositories": [
+      {
+        "name": "Grizaceo/citation-nexus",
+        "visibility": "public",
+        "description": "Chrome MV3 extension + agent bridge: detect citations (arXiv, DOI, PubMed, GitHub) and English-language science concepts on web pages, highlight for diagonal reading, expose agentic JSON API.",
+        "url": "https://github.com/Grizaceo/citation-nexus",
+        "createdAt": "2026-06-12T03:25:54Z",
+        "pushedAt": "2026-11-30T03:34:36Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/peloton",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/peloton",
+        "createdAt": "2026-11-29T00:22:40Z",
+        "pushedAt": "2026-11-30T01:42:39Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/dike",
+        "visibility": "public",
+        "description": "Diké — verificación de citas normativas chilenas con commitment Ed25519 offline (BLI Legal Tech Hackathon 2)",
+        "url": "https://github.com/Grizaceo/dike",
+        "createdAt": "2026-10-14T01:06:00Z",
+        "pushedAt": "2026-11-28T23:49:14Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/repociv",
+        "visibility": "public",
+        "description": "Civilization-style hex dashboard for local AI agent workspaces — agents as units, repos as cities, background processes as buildings.",
+        "url": "https://github.com/Grizaceo/repociv",
+        "createdAt": "2026-06-03T21:53:58Z",
+        "pushedAt": "2026-11-28T10:44:13Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/CARCOSA",
+        "visibility": "public",
+        "description": "Proyecto de codificar el juego de mesa creado por Juan Paez y Cristobal muñoz, basado en el rey de amarillo y sus miticas relacionadas. Se pretende además de lograr un codigo y simulador estables, la futura implementación de redes neuronales en el rey de amarillo para obtener la mejor experiencia roguelike virtual asociada a este juego.",
+        "url": "https://github.com/Grizaceo/CARCOSA",
+        "createdAt": "2026-01-10T18:00:16Z",
+        "pushedAt": "2026-11-28T10:17:01Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/mesa-de-rol",
+        "visibility": "public",
+        "description": "Mesa de rol dirigida por IA: motor d20, estado persistente, visor web y herramientas CLI/MCP agnósticas del harness",
+        "url": "https://github.com/Grizaceo/mesa-de-rol",
+        "createdAt": "2026-10-16T19:08:26Z",
+        "pushedAt": "2026-11-28T02:50:57Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/wow-forever",
+        "visibility": "public",
+        "description": "Offline WoW Forever guide for Hermes Agent: any race, class and faction, professions, dungeons, a local Auctionator market and an agent skill.",
+        "url": "https://github.com/Grizaceo/wow-forever",
+        "createdAt": "2026-11-10T16:38:14Z",
+        "pushedAt": "2026-11-27T23:28:54Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/hermes-agent",
+        "visibility": "public",
+        "description": "The agent that grows with you",
+        "url": "https://github.com/Grizaceo/hermes-agent",
+        "createdAt": "2026-10-22T06:21:32Z",
+        "pushedAt": "2026-11-26T18:34:13Z",
+        "fork": true,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/Singevery",
+        "visibility": "public",
+        "description": "Transparent karaoke overlay for Windows & Linux: recognizes the song you're playing and shows synced lyrics over any app or game, with romanization, IPA pronunciation and live translation.",
+        "url": "https://github.com/Grizaceo/Singevery",
+        "createdAt": "2026-01-27T19:41:12Z",
+        "pushedAt": "2026-11-19T03:32:25Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/teeworlds-rs",
+        "visibility": "private",
+        "description": "Clon de Teeworlds en Rust (WASM + server autoritativo)",
+        "url": "https://github.com/Grizaceo/teeworlds-rs",
+        "createdAt": "2026-11-02T18:00:35Z",
+        "pushedAt": "2026-11-17T23:40:06Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/colonAI",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/colonAI",
+        "createdAt": "2026-09-26T20:01:01Z",
+        "pushedAt": "2026-11-17T05:09:51Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/hermes-dike",
+        "visibility": "public",
+        "description": "",
+        "url": "https://github.com/Grizaceo/hermes-dike",
+        "createdAt": "2026-11-06T21:31:04Z",
+        "pushedAt": "2026-11-16T22:20:11Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/SqueakKitchen",
+        "visibility": "public",
+        "description": "",
+        "url": "https://github.com/Grizaceo/SqueakKitchen",
+        "createdAt": "2026-11-16T00:32:32Z",
+        "pushedAt": "2026-11-16T00:32:39Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/devin-max-review",
+        "visibility": "public",
+        "description": "",
+        "url": "https://github.com/Grizaceo/devin-max-review",
+        "createdAt": "2026-11-15T22:33:29Z",
+        "pushedAt": "2026-11-15T22:33:35Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/graphium",
+        "visibility": "private",
+        "description": "Graphium: motor de grafos CSR bidireccional en Rust y visor 3D WebGL2 para Hermes.",
+        "url": "https://github.com/Grizaceo/graphium",
+        "createdAt": "2026-11-15T17:50:51Z",
+        "pushedAt": "2026-11-15T20:29:32Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/adw-canvas",
+        "visibility": "private",
+        "description": "ADW Canvas: visual editor for AI Developer Workflows (deterministic spec compiler)",
+        "url": "https://github.com/Grizaceo/adw-canvas",
+        "createdAt": "2026-07-26T07:11:51Z",
+        "pushedAt": "2026-11-12T21:49:36Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/vibe-togueter",
+        "visibility": "public",
+        "description": "Vibe Togueter — community game-making platform; Vibe Arena hackathon implementation.",
+        "url": "https://github.com/Grizaceo/vibe-togueter",
+        "createdAt": "2026-11-02T17:03:59Z",
+        "pushedAt": "2026-11-12T02:48:04Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/indexo-retriever-prod",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/indexo-retriever-prod",
+        "createdAt": "2026-04-22T02:25:37Z",
+        "pushedAt": "2026-11-10T07:29:12Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/lean-kernel-challenge",
+        "visibility": "public",
+        "description": "",
+        "url": "https://github.com/Grizaceo/lean-kernel-challenge",
+        "createdAt": "2026-10-14T08:41:43Z",
+        "pushedAt": "2026-11-07T10:10:47Z",
+        "fork": true,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/vispera",
+        "visibility": "private",
+        "description": "VÍSPERA — Ecos de la Ceniza: juego de tácticas por turnos isométrico que corre entero en el navegador. Seis especies, 21 clases, 33 cadenas, 5 misiones. Sin build, sin dependencias. ES/EN.",
+        "url": "https://github.com/Grizaceo/vispera",
+        "createdAt": "2026-11-06T23:51:34Z",
+        "pushedAt": "2026-11-06T23:51:36Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/promptlint",
+        "visibility": "private",
+        "description": "Static security linter for LLM prompts: detects prompt injection, secret exfiltration, destructive instructions and obfuscation",
+        "url": "https://github.com/Grizaceo/promptlint",
+        "createdAt": "2026-11-04T03:33:51Z",
+        "pushedAt": "2026-11-04T04:18:18Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/teeworlds-rs-public",
+        "visibility": "public",
+        "description": "Juego multijugador estilo Teeworlds en Rust: cliente WASM + server autoritativo (integración con Vibe Arena)",
+        "url": "https://github.com/Grizaceo/teeworlds-rs-public",
+        "createdAt": "2026-11-02T20:34:37Z",
+        "pushedAt": "2026-11-03T05:58:39Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/browser-cloud-gaming",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/browser-cloud-gaming",
+        "createdAt": "2026-11-01T04:51:47Z",
+        "pushedAt": "2026-11-01T06:18:08Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/dike-desk",
+        "visibility": "public",
+        "description": "Agent-Native Hackathon: an agent that checks the Chilean law you cite, shows its work inline, and lets the lawyer decide every fix. Built on the Dike citation verifier.",
+        "url": "https://github.com/Grizaceo/dike-desk",
+        "createdAt": "2026-10-30T01:07:14Z",
+        "pushedAt": "2026-10-31T16:21:22Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/BabelSurvival",
+        "visibility": "private",
+        "description": "La Biblioteca de Babel: Survival (UE 5.8)",
+        "url": "https://github.com/Grizaceo/BabelSurvival",
+        "createdAt": "2026-10-31T14:26:01Z",
+        "pushedAt": "2026-10-31T14:26:23Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/Grizaceo.github.io",
+        "visibility": "public",
+        "description": "Showcase: legal AI that verifies before it claims",
+        "url": "https://github.com/Grizaceo/Grizaceo.github.io",
+        "createdAt": "2026-10-29T02:36:49Z",
+        "pushedAt": "2026-10-29T02:36:56Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/mi-movimiento",
+        "visibility": "private",
+        "description": "App personal de movimiento urbano: PWA + GTFS de la Red de Santiago. Uso personal.",
+        "url": "https://github.com/Grizaceo/mi-movimiento",
+        "createdAt": "2026-10-13T22:15:54Z",
+        "pushedAt": "2026-10-28T20:56:19Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/hermes-node-ipad-app",
+        "visibility": "private",
+        "description": "iPad Air 2 node app (private)",
+        "url": "https://github.com/Grizaceo/hermes-node-ipad-app",
+        "createdAt": "2026-10-26T09:31:02Z",
+        "pushedAt": "2026-10-28T04:56:08Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/dike-shield",
+        "visibility": "public",
+        "description": "Diké Shield: Nemotron cites, Diké proves. Cross-session memory via H-MEM (Sun, Zeng & Zhang, EACL 2026, arXiv:2507.22925). Open Agent Hackathon 2026 — The Agent That Can Explain Why.",
+        "url": "https://github.com/Grizaceo/dike-shield",
+        "createdAt": "2026-10-27T20:39:25Z",
+        "pushedAt": "2026-10-27T20:39:57Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/astronomy-lab",
+        "visibility": "private",
+        "description": "astronomy-lab — Nyx: ZTF anomaly mining, Gaia DR3, plate-solving (Red de Eidos)",
+        "url": "https://github.com/Grizaceo/astronomy-lab",
+        "createdAt": "2026-09-17T01:28:18Z",
+        "pushedAt": "2026-10-24T07:07:22Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/neural-brood-rts",
+        "visibility": "private",
+        "description": "RTS 2D roguelike de cría con unidades dotadas de redes neuronales autónomas y mando indirecto (derivado de Neural Creature Arena)",
+        "url": "https://github.com/Grizaceo/neural-brood-rts",
+        "createdAt": "2026-10-18T05:30:23Z",
+        "pushedAt": "2026-10-24T05:40:36Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/alexa-agent-voice-bridge",
+        "visibility": "public",
+        "description": "Your own agent, any surface: Alexa skill + self-hosted MCP server (2026-07-28) sharing one task store, with an Agent Skill and an MCP App",
+        "url": "https://github.com/Grizaceo/alexa-agent-voice-bridge",
+        "createdAt": "2026-10-21T22:44:41Z",
+        "pushedAt": "2026-10-24T05:25:23Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/orc-hold",
+        "visibility": "private",
+        "description": "Clean-room tower-defense 3P/1P estilo Orcs Must Die (sim determinista + Three.js). Sin assets de red ni backend.",
+        "url": "https://github.com/Grizaceo/orc-hold",
+        "createdAt": "2026-10-24T02:44:02Z",
+        "pushedAt": "2026-10-24T02:44:13Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/formal-math-lab",
+        "visibility": "private",
+        "description": "Laboratorio de matemática formal y experimentos Lean/ByT5",
+        "url": "https://github.com/Grizaceo/formal-math-lab",
+        "createdAt": "2026-10-23T07:39:58Z",
+        "pushedAt": "2026-10-23T07:40:00Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/ask-cli",
+        "visibility": "public",
+        "description": "Alexa Skills Kit Command Line Interface",
+        "url": "https://github.com/Grizaceo/ask-cli",
+        "createdAt": "2026-10-21T22:49:17Z",
+        "pushedAt": "2026-10-21T22:49:21Z",
+        "fork": true,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/kiss-discovery-engine-hackathon",
+        "visibility": "public",
+        "description": "KISS explores code solutions in real CreateOS microVM forks with Mercury 2.5 and preserves verifiable evidence of what worked, what failed, and where each attempt came from.",
+        "url": "https://github.com/Grizaceo/kiss-discovery-engine-hackathon",
+        "createdAt": "2026-10-17T23:17:23Z",
+        "pushedAt": "2026-10-18T03:12:31Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/hermes-gadget-p71",
+        "visibility": "private",
+        "description": "Puente BLE Colmi P71 <-> Hermes Gadget SDK y relé privado ntfy",
+        "url": "https://github.com/Grizaceo/hermes-gadget-p71",
+        "createdAt": "2026-10-16T20:15:08Z",
+        "pushedAt": "2026-10-16T20:15:12Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/cdaily",
+        "visibility": "public",
+        "description": "Minimal personal feed reader: FastAPI backend, vanilla JS frontend",
+        "url": "https://github.com/Grizaceo/cdaily",
+        "createdAt": "2026-05-18T05:03:15Z",
+        "pushedAt": "2026-10-14T23:09:49Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/lexo-case-writer",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/lexo-case-writer",
+        "createdAt": "2026-04-22T02:23:14Z",
+        "pushedAt": "2026-10-13T23:41:42Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/LexO-ClearWriter",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/LexO-ClearWriter",
+        "createdAt": "2026-04-22T02:11:27Z",
+        "pushedAt": "2026-10-13T22:59:42Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/procurador-digital",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/procurador-digital",
+        "createdAt": "2026-08-06T10:12:52Z",
+        "pushedAt": "2026-10-13T22:50:50Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/n8n-judicial",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/n8n-judicial",
+        "createdAt": "2026-03-29T16:30:52Z",
+        "pushedAt": "2026-10-13T22:50:48Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/lexo-indexer",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/lexo-indexer",
+        "createdAt": "2026-08-06T09:35:59Z",
+        "pushedAt": "2026-10-13T22:50:46Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/legal-reviewer",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/legal-reviewer",
+        "createdAt": "2026-03-29T16:30:48Z",
+        "pushedAt": "2026-10-13T22:50:43Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/review-graph",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/review-graph",
+        "createdAt": "2026-04-22T02:25:51Z",
+        "pushedAt": "2026-09-30T22:36:45Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/graph-legal-ir",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/graph-legal-ir",
+        "createdAt": "2026-04-22T02:11:44Z",
+        "pushedAt": "2026-09-30T02:05:07Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/mcp-servers",
+        "visibility": "private",
+        "description": "",
+        "url": "https://github.com/Grizaceo/mcp-servers",
+        "createdAt": "2026-08-07T23:29:53Z",
+        "pushedAt": "2026-09-30T02:05:03Z",
+        "fork": false,
+        "archived": false
+      },
+      {
+        "name": "Grizaceo/neural-creature-arena",
+        "visibility": "private",
+        "description": "Artificial life pets with neural networks you can breed and compete",
+        "url": "https://github.com/Grizaceo/neural-creature-arena",
+        "createdAt": "2026-08-15T04:41:11Z",
+        "pushedAt": "2026-09-28T22:24:54Z",
+        "fork": false,
+        "archived": false
+      }
+    ],
+    "repo_meta_names": [
+      "Grizaceo/BabelSurvival",
+      "Grizaceo/CARCOSA",
+      "Grizaceo/Game-of-tama",
+      "Grizaceo/Graph-Based-Legal-IR-for-Enviromental-Law",
+      "Grizaceo/Grizaceo.github.io",
+      "Grizaceo/Gue-beta-experiment",
+      "Grizaceo/L-kn-homeostatic-gateway",
+      "Grizaceo/LexO-Admin",
+      "Grizaceo/LexO-ClearWriter",
+      "Grizaceo/Lexo-Akaunting",
+      "Grizaceo/Lexo-Aula",
+      "Grizaceo/MoE-Homeostatico-with-RAS",
+      "Grizaceo/Singevery",
+      "Grizaceo/SqueakKitchen",
+      "Grizaceo/Tamagotchi",
+      "Grizaceo/adw-canvas",
+      "Grizaceo/agentic-lab-eac",
+      "Grizaceo/agentic-memory-bus",
+      "Grizaceo/alexa-agent-voice-bridge",
+      "Grizaceo/ask-cli",
+      "Grizaceo/astronomy-lab",
+      "Grizaceo/autonomous-quant-company",
+      "Grizaceo/biblioteca-de-babel",
+      "Grizaceo/browser-cloud-gaming",
+      "Grizaceo/care-de-caca",
+      "Grizaceo/cdaily",
+      "Grizaceo/citation-nexus",
+      "Grizaceo/colonAI",
+      "Grizaceo/devin-max-review",
+      "Grizaceo/dike",
+      "Grizaceo/dike-desk",
+      "Grizaceo/dike-shield",
+      "Grizaceo/dpp-ai-compliance-lab",
+      "Grizaceo/financial-lab-reference",
+      "Grizaceo/formal-math-lab",
+      "Grizaceo/graph-legal-ir",
+      "Grizaceo/graphium",
+      "Grizaceo/hermes-agent",
+      "Grizaceo/hermes-dike",
+      "Grizaceo/hermes-gadget-p71",
+      "Grizaceo/hermes-node-ipad-app",
+      "Grizaceo/indexo-retriever-lab",
+      "Grizaceo/indexo-retriever-prod",
+      "Grizaceo/kiss-discovery-engine-hackathon",
+      "Grizaceo/kiss_discovery_engine",
+      "Grizaceo/la-gran-biblioteca",
+      "Grizaceo/labhub",
+      "Grizaceo/lean-kernel-challenge",
+      "Grizaceo/legal-ecosystem",
+      "Grizaceo/legal-graph-explorer",
+      "Grizaceo/legal-reviewer",
+      "Grizaceo/lexcon-hub",
+      "Grizaceo/lexito",
+      "Grizaceo/lexo-case-writer",
+      "Grizaceo/lexo-citizen-assistant",
+      "Grizaceo/lexo-indexer",
+      "Grizaceo/lexo-orchestrator",
+      "Grizaceo/lexo-research-lab",
+      "Grizaceo/lexo-simulated-trial",
+      "Grizaceo/mcode-era-review",
+      "Grizaceo/mcp-servers",
+      "Grizaceo/mesa-de-rol",
+      "Grizaceo/mi-movimiento",
+      "Grizaceo/mr-robot-adversarial",
+      "Grizaceo/n8n-judicial",
+      "Grizaceo/neural-brood-rts",
+      "Grizaceo/neural-creature-arena",
+      "Grizaceo/neural-ecosystem",
+      "Grizaceo/orc-hold",
+      "Grizaceo/peloton",
+      "Grizaceo/pokemon-team-builder",
+      "Grizaceo/procurador-digital",
+      "Grizaceo/procurar-digital",
+      "Grizaceo/promptlint",
+      "Grizaceo/protein-lab",
+      "Grizaceo/repociv",
+      "Grizaceo/review-graph",
+      "Grizaceo/sentence-index",
+      "Grizaceo/shadow-davi",
+      "Grizaceo/skillrae-operational-patterns",
+      "Grizaceo/skillrae-public",
+      "Grizaceo/teeworlds-rs",
+      "Grizaceo/teeworlds-rs-public",
+      "Grizaceo/vibe-togueter",
+      "Grizaceo/vispera",
+      "Grizaceo/wow-forever"
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "checks": {
+      "mcode.sessions": {
+        "actual": 55,
+        "expected": 55,
+        "ok": true
+      },
+      "mcode.tool_calls": {
+        "actual": 7600,
+        "expected": 7600,
+        "ok": true
+      },
+      "mcode.files": {
+        "actual": 491,
+        "expected": 491,
+        "ok": true
+      },
+      "mcode.errors": {
+        "actual": 268,
+        "expected": 268,
+        "ok": true
+      },
+      "mcode.quota": {
+        "actual": 18,
+        "expected": 18,
+        "ok": true
+      },
+      "devin.sessions": {
+        "actual": 315,
+        "expected": 315,
+        "ok": true
+      },
+      "devin.tool_calls": {
+        "actual": 85103,
+        "expected": 85103,
+        "ok": true
+      },
+      "hermes.roots": {
+        "actual": 55,
+        "expected": 55,
+        "ok": true
+      },
+      "hermes.rows": {
+        "actual": 161,
+        "expected": 161,
+        "ok": true
+      },
+      "hermes.tool_calls": {
+        "actual": 5485,
+        "expected": 5485,
+        "ok": true
+      },
+      "hermes.writes": {
+        "actual": 817,
+        "expected": 817,
+        "ok": true
+      },
+      "claude.sessions": {
+        "actual": 95,
+        "expected": 95,
+        "ok": true
+      },
+      "claude.tool_calls": {
+        "actual": 13426,
+        "expected": 13426,
+        "ok": true
+      },
+      "claude.writes": {
+        "actual": 1330,
+        "expected": 1330,
+        "ok": true
+      },
+      "opencode.sessions": {
+        "actual": 47,
+        "expected": 47,
+        "ok": true
+      },
+      "opencode.tool_calls": {
+        "actual": 6834,
+        "expected": 6834,
+        "ok": true
+      },
+      "opencode.writes": {
+        "actual": 1123,
+        "expected": 1123,
+        "ok": true
+      },
+      "cursor.sessions": {
+        "actual": 33,
+        "expected": 33,
+        "ok": true
+      },
+      "cursor.tool_calls": {
+        "actual": 6516,
+        "expected": 6516,
+        "ok": true
+      },
+      "cursor.writes": {
+        "actual": 1114,
+        "expected": 1114,
+        "ok": true
+      }
+    }
+  }
+}
